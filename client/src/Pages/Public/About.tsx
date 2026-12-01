@@ -42,9 +42,25 @@ const team: TeamMember[] = [
     image: "/images/team/BTR_Cristina_Headshot.png",
   },
   {
+    name: "Hadeel Robado",
+    title: "Business Development Representative",
+    image: "/images/team/BTR_Hadeel_Robado_Headshot.png",
+  },
+  {
+    name: "Al Ellis",
+    title: "Forklift Operator & Material Handler",
+    image: "/images/team/BTR_Al_Ellis_Headshot.png",
+  },
+  {
+    name: "Kevin Hock",
+    title: "Forklift Operator & Material Handler",
+  },
+  /*
+  {
     name: "Warehouse Team",
     title: "Material Handlers",
   },
+  */
 ];
 
 const values = [
