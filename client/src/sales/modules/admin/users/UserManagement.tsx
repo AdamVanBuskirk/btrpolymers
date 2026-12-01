@@ -25,6 +25,7 @@ import {
 } from './usersApi';
 
 import UserForm from './UserForm';
+import SalesAvatar from '../../../core/components/SalesAvatar';
 
 function getStatus(user: ManagedUser) {
   if (!user.is_active) return 'Inactive';
@@ -370,17 +371,22 @@ export default function UserManagement() {
                     <tr key={`${user.type}-${user.id}`}>
 
                       <td>
-                        <strong>
-                          {[
-                            user.first_name,
-                            user.last_name,
-                          ].filter(Boolean).join(' ')
-                            || user.email}
-
-                          {isSelf && ' (You)'}
-                        </strong>
-
-                        <small>{user.email}</small>
+                        <div className="sales-user-identity">
+                          <SalesAvatar
+                            firstName={user.first_name}
+                            lastName={user.last_name}
+                            avatarUrl={isSelf ? profile?.avatar_url || user.avatar_url : user.avatar_url}
+                            size={40}
+                          />
+                          <div className="sales-user-identity-details">
+                            <strong>
+                              {[user.first_name, user.last_name]
+                                .filter(Boolean).join(' ') || user.email}
+                              {isSelf && ' (You)'}
+                            </strong>
+                            <small>{user.email}</small>
+                          </div>
+                        </div>
                       </td>
 
                       <td>

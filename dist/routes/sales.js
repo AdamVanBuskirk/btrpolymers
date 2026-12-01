@@ -13,7 +13,9 @@ const express_1 = require("express");
 const salesAuth_1 = require("../middleware/salesAuth");
 const router = (0, express_1.Router)();
 const profileFields = 'id,email,first_name,last_name,role,is_active';
+const currentProfileFields = `${profileFields},avatar_url`;
 const userFields = `${profileFields},created_at,updated_at`;
+const registeredUserFields = `${userFields},avatar_url`;
 const companyEmail = /^[^@\s]+@btrpolymers\.com$/i;
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function validRole(role) {
@@ -39,7 +41,7 @@ router.get('/me', salesAuth_1.requireIdentity, (req, res) => __awaiter(void 0, v
         const user = req.authUser;
         const { data: existing, error } = yield salesAuth_1.salesDb
             .from('sales_users')
-            .select(profileFields)
+            .select(currentProfileFields)
             .eq('id', user.id)
             .maybeSingle();
         if (error) {
@@ -91,11 +93,89 @@ router.get('/me', salesAuth_1.requireIdentity, (req, res) => __awaiter(void 0, v
             last_name,
             role,
             is_active,
+            avatar_url: null,
         });
     }
     catch (error) {
         console.error('Sales /me endpoint failed:', error);
         return serverError(res, error);
+    }
+}));
+// Synchronize the authenticated user's Google avatar.
+router.post('/me/avatar', salesAuth_1.requireIdentity, salesAuth_1.requireSalesUser, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a, _b, _c, _d, _e;
+    try {
+        const user = req.authUser;
+        const { provider_token } = req.body || {};
+        if (typeof provider_token !== 'string' ||
+            !provider_token ||
+            provider_token.length > 8192) {
+            return res.status(400).json({
+                message: 'Google access token required.',
+            });
+        }
+        const googleIdentity = (_a = user.identities) === null || _a === void 0 ? void 0 : _a.find(identity => identity.provider === 'google');
+        if (!googleIdentity) {
+            return res.status(403).json({
+                message: 'Google identity required.',
+            });
+        }
+        const response = yield fetch('https://openidconnect.googleapis.com/v1/userinfo', {
+            headers: {
+                Authorization: `Bearer ${provider_token}`,
+            },
+            signal: AbortSignal.timeout(5000),
+        });
+        if (!response.ok) {
+            return res.status(502).json({
+                message: 'Unable to retrieve Google profile.',
+            });
+        }
+        const googleProfile = yield response.json();
+        const googleSubject = ((_b = googleIdentity.identity_data) === null || _b === void 0 ? void 0 : _b.sub) ||
+            ((_c = googleIdentity.identity_data) === null || _c === void 0 ? void 0 : _c.provider_id);
+        if (!googleSubject ||
+            googleProfile.sub !== googleSubject ||
+            googleProfile.email_verified !== true ||
+            ((_d = googleProfile.email) === null || _d === void 0 ? void 0 : _d.toLowerCase()) !==
+                ((_e = user.email) === null || _e === void 0 ? void 0 : _e.toLowerCase())) {
+            return res.status(403).json({
+                message: 'Google identity mismatch.',
+            });
+        }
+        const avatarUrl = googleProfile.picture;
+        if (typeof avatarUrl !== 'string' ||
+            avatarUrl.length > 2048) {
+            return res.json({
+                avatar_url: null,
+            });
+        }
+        const parsedUrl = new URL(avatarUrl);
+        if (parsedUrl.protocol !== 'https:' ||
+            !(parsedUrl.hostname === 'googleusercontent.com' ||
+                parsedUrl.hostname.endsWith('.googleusercontent.com'))) {
+            return res.status(400).json({
+                message: 'Invalid Google avatar URL.',
+            });
+        }
+        const { data, error } = yield salesAuth_1.salesDb
+            .from('sales_users')
+            .update({
+            avatar_url: avatarUrl,
+        })
+            .eq('id', user.id)
+            .eq('is_active', true)
+            .select('avatar_url')
+            .single();
+        if (error) {
+            return serverError(res, error);
+        }
+        return res.json(data);
+    }
+    catch (_f) {
+        return res.status(502).json({
+            message: 'Unable to synchronize Google avatar.',
+        });
     }
 }));
 // Everything below requires an active administrator.
@@ -106,7 +186,7 @@ router.get('/admin/users', (_req, res) => __awaiter(void 0, void 0, void 0, func
         const [users, invitations] = yield Promise.all([
             salesAuth_1.salesDb
                 .from('sales_users')
-                .select(userFields)
+                .select(registeredUserFields)
                 .order('created_at', { ascending: false }),
             salesAuth_1.salesDb
                 .from('sales_user_invitations')
@@ -114,15 +194,15 @@ router.get('/admin/users', (_req, res) => __awaiter(void 0, void 0, void 0, func
                 .order('created_at', { ascending: false }),
         ]);
         if (users.error || invitations.error) {
-            return serverError(res);
+            return serverError(res, users.error || invitations.error);
         }
         return res.json([
             ...(users.data || []).map(user => (Object.assign(Object.assign({}, user), { type: 'user' }))),
-            ...(invitations.data || []).map(user => (Object.assign(Object.assign({}, user), { type: 'invitation' }))),
+            ...(invitations.data || []).map(user => (Object.assign(Object.assign({}, user), { avatar_url: null, type: 'invitation' }))),
         ]);
     }
-    catch (_a) {
-        return serverError(res);
+    catch (error) {
+        return serverError(res, error);
     }
 }));
 // Preauthorize a new employee.
@@ -217,7 +297,9 @@ router.patch('/admin/users/:type/:id', (req, res) => __awaiter(void 0, void 0, v
             updated_at: new Date().toISOString(),
         })
             .eq('id', id)
-            .select(userFields)
+            .select(type === 'user'
+            ? registeredUserFields
+            : userFields)
             .maybeSingle();
         if (error)
             return serverError(res);

@@ -22,6 +22,7 @@ export interface SalesUser {
   last_name: string | null;
   role: SalesRole;
   is_active: boolean;
+  avatar_url?: string | null;
 }
 
 interface SalesAuthContextType {
@@ -103,6 +104,46 @@ export function SalesAuthProvider({
 
         setProfile(data);
 
+// Synchronize Google profile picture without
+// blocking access to the Sales Platform.
+
+if (currentSession.provider_token) {
+  void salesRequest<{ avatar_url: string | null }>(
+    '/me/avatar',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        provider_token: currentSession.provider_token,
+      }),
+    },
+    currentSession.access_token
+  )
+    .then(result => {
+      if (
+        mounted &&
+        currentRequest === requestId &&
+        result.avatar_url
+      ) {
+        setProfile(previous =>
+          previous?.id === data.id
+            ? {
+                ...previous,
+                avatar_url: result.avatar_url,
+              }
+            : previous
+        );
+      }
+    })
+    .catch(() => {
+      // Avatar synchronization is optional.
+      // Never prevent login because of a missing picture.
+      console.warn('Google avatar synchronization unavailable.');
+    });
+}
+
         } catch (err) {
         if (
             mounted &&
@@ -174,7 +215,7 @@ export function SalesAuthProvider({
     setError(null);
   }
 
-  async function signInWithGoogle() {
+async function signInWithGoogle() {
   setError(null);
 
   const { error } =
@@ -182,6 +223,7 @@ export function SalesAuthProvider({
       provider: 'google',
       options: {
         redirectTo: `${window.location.origin}/sales`,
+        scopes: 'openid email profile',
         queryParams: {
           hd: 'btrpolymers.com',
           prompt: 'select_account',

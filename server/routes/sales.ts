@@ -13,8 +13,14 @@ const router = Router();
 const profileFields =
   'id,email,first_name,last_name,role,is_active';
 
+const currentProfileFields =
+  `${profileFields},avatar_url`;
+
 const userFields =
   `${profileFields},created_at,updated_at`;
+
+const registeredUserFields =
+  `${userFields},avatar_url`;
 
 const companyEmail =
   /^[^@\s]+@btrpolymers\.com$/i;
@@ -56,7 +62,7 @@ router.get(
       const { data: existing, error } =
         await salesDb
           .from('sales_users')
-          .select(profileFields)
+          .select(currentProfileFields)
           .eq('id', user.id)
           .maybeSingle();
 
@@ -132,10 +138,125 @@ router.get(
         last_name,
         role,
         is_active,
+        avatar_url: null,
       });
     } catch (error) {
         console.error('Sales /me endpoint failed:', error);
         return serverError(res, error);
+    }
+  }
+);
+
+// Synchronize the authenticated user's Google avatar.
+
+router.post(
+  '/me/avatar',
+  requireIdentity,
+  requireSalesUser,
+  async (req: SalesRequest, res) => {
+    try {
+      const user = req.authUser!;
+      const { provider_token } = req.body || {};
+
+      if (
+        typeof provider_token !== 'string' ||
+        !provider_token ||
+        provider_token.length > 8192
+      ) {
+        return res.status(400).json({
+          message: 'Google access token required.',
+        });
+      }
+
+      const googleIdentity = user.identities?.find(
+        identity => identity.provider === 'google'
+      );
+
+      if (!googleIdentity) {
+        return res.status(403).json({
+          message: 'Google identity required.',
+        });
+      }
+
+      const response = await fetch(
+        'https://openidconnect.googleapis.com/v1/userinfo',
+        {
+          headers: {
+            Authorization: `Bearer ${provider_token}`,
+          },
+          signal: AbortSignal.timeout(5000),
+        }
+      );
+
+      if (!response.ok) {
+        return res.status(502).json({
+          message: 'Unable to retrieve Google profile.',
+        });
+      }
+
+      const googleProfile = await response.json();
+
+      const googleSubject =
+        googleIdentity.identity_data?.sub ||
+        googleIdentity.identity_data?.provider_id;
+
+      if (
+        !googleSubject ||
+        googleProfile.sub !== googleSubject ||
+        googleProfile.email_verified !== true ||
+        googleProfile.email?.toLowerCase() !==
+          user.email?.toLowerCase()
+      ) {
+        return res.status(403).json({
+          message: 'Google identity mismatch.',
+        });
+      }
+
+      const avatarUrl = googleProfile.picture;
+
+      if (
+        typeof avatarUrl !== 'string' ||
+        avatarUrl.length > 2048
+      ) {
+        return res.json({
+          avatar_url: null,
+        });
+      }
+
+      const parsedUrl = new URL(avatarUrl);
+
+      if (
+        parsedUrl.protocol !== 'https:' ||
+        !(
+          parsedUrl.hostname === 'googleusercontent.com' ||
+          parsedUrl.hostname.endsWith('.googleusercontent.com')
+        )
+      ) {
+        return res.status(400).json({
+          message: 'Invalid Google avatar URL.',
+        });
+      }
+
+      const { data, error } = await salesDb
+        .from('sales_users')
+        .update({
+          avatar_url: avatarUrl,
+        })
+        .eq('id', user.id)
+        .eq('is_active', true)
+        .select('avatar_url')
+        .single();
+
+      if (error) {
+        return serverError(res, error);
+      }
+
+      return res.json(data);
+
+    } catch {
+      return res.status(502).json({
+        message: 'Unable to synchronize Google avatar.',
+      });
     }
   }
 );
@@ -150,13 +271,12 @@ router.use(
 );
 
 // List registered and pending users.
-
 router.get('/admin/users', async (_req, res) => {
   try {
     const [users, invitations] = await Promise.all([
       salesDb
         .from('sales_users')
-        .select(userFields)
+        .select(registeredUserFields)
         .order('created_at', { ascending: false }),
 
       salesDb
@@ -166,7 +286,10 @@ router.get('/admin/users', async (_req, res) => {
     ]);
 
     if (users.error || invitations.error) {
-      return serverError(res);
+      return serverError(
+        res,
+        users.error || invitations.error
+      );
     }
 
     return res.json([
@@ -177,11 +300,12 @@ router.get('/admin/users', async (_req, res) => {
 
       ...(invitations.data || []).map(user => ({
         ...user,
+        avatar_url: null,
         type: 'invitation',
       })),
     ]);
-  } catch {
-    return serverError(res);
+  } catch (error) {
+    return serverError(res, error);
   }
 });
 
@@ -324,8 +448,12 @@ router.patch(
           updated_at: new Date().toISOString(),
         })
         .eq('id', id)
-        .select(userFields)
-        .maybeSingle();
+.select(
+  type === 'user'
+    ? registeredUserFields
+    : userFields
+)
+.maybeSingle();
 
       if (error) return serverError(res);
 

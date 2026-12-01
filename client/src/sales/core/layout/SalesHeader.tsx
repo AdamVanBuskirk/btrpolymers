@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 import { useSalesAuth } from '../auth/SalesAuthProvider';
+import SalesAvatar from '../components/SalesAvatar';
 
 interface Props {
   onMenuClick: () => void;
@@ -30,11 +31,6 @@ export default function SalesHeader({
     profile?.first_name,
     profile?.last_name,
   ].filter(Boolean).join(' ') || 'Team Member';
-
-  const initials = [
-    profile?.first_name?.charAt(0),
-    profile?.last_name?.charAt(0),
-  ].filter(Boolean).join('').toUpperCase() || 'BT';
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -76,6 +72,8 @@ export default function SalesHeader({
   }, []);
 
   async function handleSignOut() {
+    setError('');
+
     try {
       await signOut();
     } catch {
@@ -89,6 +87,7 @@ export default function SalesHeader({
       <div className="sales-header-left">
 
         <button
+          type="button"
           className="sales-mobile-menu"
           onClick={onMenuClick}
           aria-label="Open navigation"
@@ -110,17 +109,22 @@ export default function SalesHeader({
         >
 
           <button
+            type="button"
             className="sales-profile-button"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setMenuOpen(previous => !previous)}
             aria-expanded={menuOpen}
             aria-label="Account menu"
           >
 
-            <div className="sales-avatar">
-              {initials}
-            </div>
+            <SalesAvatar
+              firstName={profile?.first_name}
+              lastName={profile?.last_name}
+              avatarUrl={profile?.avatar_url}
+              size={42}
+            />
 
             <div className="sales-profile-details">
+
               <strong>{fullName}</strong>
 
               <span>
@@ -128,6 +132,7 @@ export default function SalesHeader({
                   ? 'Administrator'
                   : 'Employee'}
               </span>
+
             </div>
 
             <ChevronDown size={16} />
@@ -138,8 +143,11 @@ export default function SalesHeader({
             <div className="sales-profile-dropdown">
 
               <div className="sales-dropdown-account">
+
                 <strong>{fullName}</strong>
+
                 <span>{profile?.email}</span>
+
               </div>
 
               {error && (
@@ -148,7 +156,10 @@ export default function SalesHeader({
                 </p>
               )}
 
-              <button onClick={handleSignOut}>
+              <button
+                type="button"
+                onClick={handleSignOut}
+              >
                 <LogOut size={17} />
                 Sign out
               </button>

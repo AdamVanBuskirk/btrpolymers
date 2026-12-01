@@ -33,8 +33,27 @@ import UserManagement
 
 import './core/styles/sales.scss';
 import './core/styles/sales-layout.scss';
+import './core/styles/sales-components.scss';
 
 const futureModules = [
+  {
+    path: 'prospects',
+    title: 'Prospects',
+    description:
+      'Discover, research and qualify potential suppliers and customers.',
+  },
+  {
+    path: 'targets',
+    title: 'Targets',
+    description:
+      'Manage strategic accounts, prospecting priorities and outreach activities.',
+  },
+  {
+    path: 'opportunities',
+    title: 'Opportunities',
+    description:
+      'Manage your sales pipeline, material opportunities, projected volumes and profitability.',
+  },
   {
     path: 'materials',
     title: 'Material Library',
