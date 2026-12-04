@@ -13,6 +13,7 @@ import Careers from './Pages/Public/Careers';
 import LogisticsCoordinator from './Pages/Public/LogisticsCoordinator';
 import ForkliftDriver from './Pages/Public/ForkliftDriver';
 import AccountManager from './Pages/Public/AccountManager';
+import AccountExecutive from './Pages/Public/AccountExecutive';
 import Blog from './Pages/Public/Blog';
 import BlogArticle from './Pages/Public/BlogArticle';
 import BlogLogin from './Pages/Admin/BlogLogin';
@@ -40,6 +41,7 @@ function App(props: Props) {
         <Route path='/careers/logistics-coordinator' element={<LogisticsCoordinator />} />
         <Route path='/careers/forklift-driver' element={<ForkliftDriver />} />
         <Route path='/careers/account-manager' element={<AccountManager />} />
+        <Route path='/careers/account-executive' element={<AccountExecutive />} />
         {/* Public blog */}
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogArticle />} />

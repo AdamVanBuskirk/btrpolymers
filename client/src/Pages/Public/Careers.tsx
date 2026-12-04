@@ -5,11 +5,17 @@ import Navigation from "../../Components/Navigation";
 import Footer from "../../Components/Footer";
 
 const openings = [
-  {
+  /*{
     title: "Account Manager",
     location: "Akron, OH",
     type: "Full-time",
     href: "/careers/account-manager",
+  },*/
+  {
+    title: "Account Executive",
+    location: "Akron, OH / Hybrid",
+    type: "Full-time",
+    href: "/careers/account-executive",
   },
   {
     title: "Forklift Driver",
