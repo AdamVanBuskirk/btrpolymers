@@ -1,0 +1,27 @@
+ .btr-sales .sales-material-media {
+ margin: 28px 0 8px; padding-top: 24px; border-top: 1px solid #d8e0e8;
+ h3 { margin: 0 0 6px; font-size: 20px; }
+ > p { color: #64748b; margin: 0 0 12px; font-size: 14px; }
+ .sales-media-drop { border: 1px dashed #94a3b8; border-radius: 9px; padding: 24px 16px; margin: 16px 0 12px; background: #f8fafc; text-align: center; }
+ .sales-media-drop p { margin: 12px 0 4px; font-size: 14px; }
+ .sales-media-drop small { color: #64748b; font-size: 12px; }
+ .sales-media-picker { position: relative; display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 10px 20px; border-radius: 5px; background: #79d447; color: #091c29; font-weight: 600; cursor: pointer; overflow: hidden; }
+ .sales-media-picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; padding: 0; margin: 0; }
+ .sales-media-picker:focus-within { outline: 2px solid #347c20; outline-offset: 3px; }
+ .sales-media-picker:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+ .sales-media-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+ .sales-media-grid article { border: 1px solid #d8e0e8; border-radius: 9px; padding: 12px; min-width: 0; overflow-wrap: anywhere; background: #fff; }
+ .sales-media-grid img, .sales-media-grid video { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: contain; background: #edf0f3; border-radius: 5px; margin-bottom: 12px; }
+ article strong { display: block; font-size: 14px; margin-bottom: 6px; }
+ article p { font-size: 13px; color: #64748b; margin: 8px 0 12px; }
+ .sales-media-primary { display: inline-block; background: #edf8e7; color: #347c20; font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 4px; }
+ .sales-media-edit { border-top: 1px solid #d8e0e8; padding-top: 12px; }
+ .sales-media-edit label { display: block; font-size: 13px; margin: 0 0 10px; }
+ .sales-media-edit textarea { display: block; width: 100%; box-sizing: border-box; min-height: 76px; height: 76px; margin-top: 5px; resize: vertical; }
+ .sales-media-edit input[type=number] { display: block; width: 100px; max-width: 100%; margin-top: 5px; }
+ .sales-media-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+ .sales-media-actions button { font-size: 12px; padding: 7px 10px; min-height: 32px; border-radius: 5px; }
+ .sales-media-remove { background: #fff; color: #b42318; border: 1px solid #f1c5c0; font-weight: 600; }
+ button { cursor: pointer; } button:disabled { cursor: not-allowed; opacity: .55; }
+ @media(max-width: 600px) { .sales-media-grid { grid-template-columns: 1fr; } }
+}

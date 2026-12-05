@@ -1,0 +1,206 @@
+// BTR Sales Platform — shared brand and component styling.
+// Import after all existing sales stylesheets.
+.btr-sales {
+  --sales-green: #79d447;
+  --sales-green-hover: #68c438;
+  --sales-green-active: #59b52c;
+  --sales-green-text: #347c20;
+  --sales-green-light: #edf8e7;
+  --sales-green-selected: #e2f4d7;
+  --sales-navy: #091c29;
+  --sales-text: #101828;
+  --sales-muted: #64748b;
+  --sales-border: #d8e0e8;
+  --sales-background: #f4f6f8;
+  --sales-button-radius: 5px;
+  --sales-card-radius: 9px;
+  --sales-shadow: 0 4px 16px rgba(9, 28, 41, .06);
+  --sales-shadow-hover: 0 8px 24px rgba(9, 28, 41, .10);
+  --sales-transition: 180ms ease;
+
+  .sales-button,
+  .sales-button-primary,
+  .sales-admin-primary,
+  .sales-dashboard-search button,
+  .sales-learning-button,
+  .sales-button-secondary,
+  .sales-admin-secondary,
+  .sales-button-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 12px 22px;
+    border: 1px solid transparent;
+    border-radius: var(--sales-button-radius);
+    background: var(--sales-green);
+    color: var(--sales-navy);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--sales-transition), box-shadow var(--sales-transition), transform var(--sales-transition), border-color var(--sales-transition);
+    &:hover:not(:disabled):not([aria-disabled='true']) {
+      background: var(--sales-green-hover);
+      color: var(--sales-navy);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(121, 212, 71, .25);
+      transform: translateY(-1px);
+    }
+    &:active:not(:disabled):not([aria-disabled='true']) {
+      background: var(--sales-green-active);
+      transform: translateY(0);
+    }
+    &:disabled, &[aria-disabled='true'] {
+      opacity: .5;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+  }
+  .sales-button-secondary, .sales-admin-secondary {
+    background: #fff;
+    border-color: var(--sales-border);
+    &:hover:not(:disabled):not([aria-disabled='true']),
+    &:active:not(:disabled):not([aria-disabled='true']) {
+      background: var(--sales-green-light);
+      border-color: var(--sales-green);
+      box-shadow: none;
+    }
+  }
+  .sales-button-dark {
+    background: var(--sales-navy);
+    color: #fff;
+    &:hover:not(:disabled):not([aria-disabled='true']),
+    &:active:not(:disabled):not([aria-disabled='true']) {
+      background: #17384b;
+      color: #fff;
+    }
+  }
+  .sales-sidebar { background: var(--sales-navy); }
+  .sales-nav-link.active, .sales-nav-link.is-active {
+    background: var(--sales-green);
+    color: var(--sales-navy);
+  }
+  .sales-page-heading h1 {
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    color: var(--sales-navy);
+  }
+  .sales-admin-heading h2 { font-weight: 750; letter-spacing: -.6px; }
+  .sales-panel-header h2, .sales-resource-card h3 { font-weight: 700; letter-spacing: -.25px; }
+  .sales-resource-card, .sales-panel, .sales-admin-stat,
+  .sales-admin-table-card, .sales-admin-form, .sales-coming-soon {
+    border-radius: var(--sales-card-radius);
+    box-shadow: var(--sales-shadow);
+  }
+  .sales-resource-card {
+    transition: border-color var(--sales-transition), box-shadow var(--sales-transition), transform var(--sales-transition);
+    &:hover { border-color: var(--sales-green); box-shadow: var(--sales-shadow-hover); transform: translateY(-3px); }
+  }
+  .sales-resource-icon, .sales-learning-icon, .sales-coming-soon-icon {
+    background: var(--sales-green-light);
+    color: var(--sales-green-text);
+  }
+  .sales-dashboard-search > svg, .sales-admin-stat svg, .sales-quick-tool svg { color: var(--sales-green-text); }
+  .sales-resource-link, .sales-panel-header a, .sales-coming-soon a { color: var(--sales-green-text); font-weight: 600; }
+  .sales-quick-tool {
+    transition: background var(--sales-transition), border-color var(--sales-transition), transform var(--sales-transition);
+    &:hover { background: var(--sales-green-light); border-color: var(--sales-green); transform: translateY(-2px); }
+  }
+  .sales-admin-nav a.active, .sales-user-status.active { background: var(--sales-green-selected); color: var(--sales-green-text); }
+  .sales-user-actions button:not(.danger) { color: var(--sales-green-text); }
+  .sales-admin-notice { background: var(--sales-green-light); color: var(--sales-green-text); }
+  .sales-admin-form {
+    input:not([type='checkbox']), select, textarea {
+      font-family: inherit;
+      transition: border-color var(--sales-transition), box-shadow var(--sales-transition);
+      &:focus { border-color: var(--sales-green-text); box-shadow: 0 0 0 3px rgba(121, 212, 71, .18); outline: none; }
+    }
+    .sales-admin-checkbox input { accent-color: var(--sales-green-text); }
+  }
+  .sales-admin-search:focus-within, .sales-dashboard-search:focus-within {
+    border-color: var(--sales-green-text);
+    box-shadow: 0 0 0 3px rgba(121, 212, 71, .18);
+  }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--sales-green-text); outline-offset: 3px; }
+  @media (max-width: 600px) {
+    .sales-dashboard-search button { padding: 10px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    .sales-resource-card:hover, .sales-quick-tool:hover, button:hover, a:hover { transform: none; }
+  }
+}
+
+// High-contrast administration controls
+.btr-sales {
+  .sales-admin-nav {
+    gap: 8px;
+    a {
+      min-height: 44px;
+      border: 1px solid #a9b6c0;
+      border-radius: 4px;
+      background: #fff;
+      color: #091c29;
+      font-weight: 700;
+      transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+      &:hover {
+        background: #e5ebef;
+        border-color: #091c29;
+        color: #091c29;
+      }
+      &.active, &.active:hover {
+        background: #091c29;
+        border-color: #091c29;
+        color: #79d447;
+      }
+    }
+  }
+  .sales-user-status {
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    &.active { background: #176b32; color: #fff; }
+    &.pending { background: #925400; color: #fff; }
+    &.inactive { background: #374151; color: #fff; }
+  }
+  .sales-user-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+    button, button:not(.danger) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 7px 11px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: #091c29;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: background 150ms ease, box-shadow 150ms ease;
+      &:hover:not(:disabled) { background: #244354; color: #fff; text-decoration: none; }
+      &.danger {
+        background: #b91c1c;
+        color: #fff;
+        &:hover:not(:disabled) { background: #991b1b; color: #fff; }
+      }
+      &:disabled { opacity: .5; cursor: not-allowed; }
+    }
+  }
+}
+
+
