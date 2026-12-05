@@ -8,8 +8,13 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
         step((generator = generator.apply(thisArg, _arguments || [])).next());
     });
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
+const salesMaterials_1 = __importDefault(require("./salesMaterials"));
+const salesMaterialLibrary_1 = __importDefault(require("./salesMaterialLibrary"));
 const salesAuth_1 = require("../middleware/salesAuth");
 const router = (0, express_1.Router)();
 const profileFields = 'id,email,first_name,last_name,role,is_active';
@@ -178,8 +183,12 @@ router.post('/me/avatar', salesAuth_1.requireIdentity, salesAuth_1.requireSalesU
         });
     }
 }));
+// Employee-facing Material Library (authenticated active sales users).
+router.use('/materials', salesMaterialLibrary_1.default);
 // Everything below requires an active administrator.
 router.use('/admin', salesAuth_1.requireIdentity, salesAuth_1.requireSalesUser, salesAuth_1.requireSalesAdmin);
+// Material Administration (inherits administrator middleware above).
+router.use('/admin/materials', salesMaterials_1.default);
 // List registered and pending users.
 router.get('/admin/users', (_req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -297,9 +306,7 @@ router.patch('/admin/users/:type/:id', (req, res) => __awaiter(void 0, void 0, v
             updated_at: new Date().toISOString(),
         })
             .eq('id', id)
-            .select(type === 'user'
-            ? registeredUserFields
-            : userFields)
+            .select('*')
             .maybeSingle();
         if (error)
             return serverError(res);
@@ -308,7 +315,9 @@ router.patch('/admin/users/:type/:id', (req, res) => __awaiter(void 0, void 0, v
                 message: 'User not found.',
             });
         }
-        return res.json(Object.assign(Object.assign({}, data), { type }));
+        return res.json(Object.assign(Object.assign({ id: data.id, email: data.email, first_name: data.first_name, last_name: data.last_name, role: data.role, is_active: data.is_active, created_at: data.created_at, updated_at: data.updated_at }, (type === 'user'
+            ? { avatar_url: data.avatar_url }
+            : {})), { type }));
     }
     catch (_a) {
         return serverError(res);

@@ -31,6 +31,12 @@ import SalesComingSoon
 import UserManagement
   from './modules/admin/users/UserManagement';
 
+import MaterialManagement
+  from './modules/admin/materials/MaterialManagement';
+
+import MaterialLibrary 
+  from './modules/materials/MaterialLibrary';
+
 import './core/styles/sales.scss';
 import './core/styles/sales-layout.scss';
 import './core/styles/sales-components.scss';
@@ -53,12 +59,6 @@ const futureModules = [
     title: 'Opportunities',
     description:
       'Manage your sales pipeline, material opportunities, projected volumes and profitability.',
-  },
-  {
-    path: 'materials',
-    title: 'Material Library',
-    description:
-      'Identify and qualify post-industrial plastic scrap.',
   },
   {
     path: 'training',
@@ -132,6 +132,8 @@ export default function SalesApp() {
                 element={<SalesDashboard />}
               />
 
+              <Route path="materials/*" element={<MaterialLibrary />} />
+
               {futureModules.map(module => (
                 <Route
                   key={module.path}
@@ -160,13 +162,8 @@ export default function SalesApp() {
     />
 
     <Route
-      path="materials"
-      element={
-        <SalesComingSoon
-          title="Material Administration"
-          description="Manage resin families, grades and scrap forms."
-        />
-      }
+    path="materials"
+    element={<MaterialManagement />}
     />
 
     <Route

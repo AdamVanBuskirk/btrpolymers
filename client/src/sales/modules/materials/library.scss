@@ -1,0 +1,239 @@
+.btr-sales .material-library{
+  max-width:1400px;
+  margin:0 auto;
+  color:#101828;
+  min-width:0;
+  h1,h2,h3,p{
+    margin:0}
+  h2{
+    font-size:20px;
+    font-weight:650;
+    line-height:1.35;
+    margin:24px 0 12px}
+  h3{
+    font-size:16px;
+    font-weight:600;
+    line-height:1.4;
+    margin-bottom:6px}
+  p{
+    line-height:1.6;
+    overflow-wrap:anywhere}
+  button{
+    cursor:pointer;
+    border:1px solid #d8e0e8;
+    border-radius:5px;
+    background:white;
+    color:#091c29;
+    padding:9px 12px;
+    font:inherit}
+  button:hover,button[aria-pressed=true]{
+    border-color:#347c20;
+    background:#edf8e7}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+    outline:2px solid #347c20;
+    outline-offset:3px}
+  .ml-hero{
+    background:#091c29;
+    color:white;
+    border-radius:9px;
+    padding:10px 20px;
+    min-height:0;
+    height:auto;
+    margin-bottom:18px;
+    h1{
+      font-size:24px;
+      font-weight:650;
+      line-height:1.2;
+      color:white;
+      margin:0}
+    p{
+      color:#d8e0e8;
+      margin-top:6px}
+  }
+  .ml-filters{
+    display:flex;
+    gap:12px;
+    align-items:end;
+    flex-wrap:wrap;
+    background:white;
+    padding:16px;
+    border:1px solid #d8e0e8;
+    border-radius:9px;
+    label{
+      display:grid;
+      gap:6px;
+      flex:1 1 180px;
+      font-size:13px;
+      font-weight:600;
+      min-width:0}
+    input,select{
+      width:100%;
+      box-sizing:border-box;
+      padding:10px;
+      border:1px solid #d8e0e8;
+      border-radius:5px;
+      background:white;
+      color:#101828;
+      font:inherit}
+  }
+  .ml-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));
+    gap:14px}
+  .ml-tile,.ml-panel{
+    background:white;
+    border:1px solid #d8e0e8;
+    border-radius:9px;
+    padding:16px 18px;
+    min-width:0}
+  .ml-tile{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    text-decoration:none;
+    color:#101828;
+    transition:border-color .15s,box-shadow .15s;
+    > h3{
+      font-weight:400;
+      margin:0;
+      line-height:1.4;
+    }
+    &:hover{
+      border-color:#347c20;
+      box-shadow:0 2px 8px rgba(9,28,41,.06)}
+    p{
+      font-size:14px;
+      color:#475569;
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;
+      overflow:hidden}
+  }
+  .ml-code{
+    color:#091c29;
+    font-weight:700;
+    font-size:22px}
+  .ml-link{
+    color:#347c20;
+    font-weight:600;
+    font-size:15px;
+    margin-top:auto;
+    padding-top:8px}
+  .ml-panel{
+    margin-bottom:12px;
+    dl{
+      margin:0}
+    dl>div{
+      display:grid;
+      grid-template-columns:minmax(100px,1fr) 2fr;
+      gap:12px;
+      padding:12px 0;
+      border-bottom:1px solid #e2e8f0}
+    dt{
+      font-weight:600}
+    dd{
+      margin:0;
+      overflow-wrap:anywhere}
+    small{
+      display:block;
+      color:#64748b;
+      margin-top:6px}
+    .tiptap{
+      outline:none;
+      line-height:1.65;
+      overflow-wrap:anywhere;
+      p{
+        margin:8px 0}
+      ul,ol{
+        padding-left:24px}
+    }
+  }
+  .ml-crumbs{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:0;
+    padding:0;
+    margin-bottom:12px;
+    font-size:16px;
+    line-height:1.5;
+    color:#64748b;
+    a{
+      color:#347c20;
+      font-weight:500;
+      text-decoration:none;
+      &:hover{
+        text-decoration:underline}
+    }
+  }
+  .ml-media{
+    background:#eef2f5;
+    border-radius:6px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:150px;
+    img,video{
+      display:block;
+      max-width:100%;
+      max-height:520px;
+      object-fit:contain}
+  }
+  .ml-thumbs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:12px 0;
+    button{
+      padding:3px;
+      min-width:70px;
+      min-height:50px}
+    img{
+      width:80px;
+      height:60px;
+      object-fit:contain;
+      display:block}
+  }
+  .ml-notes{
+    white-space:pre-wrap}
+  .ml-confidence{
+    text-transform:capitalize;
+    font-weight:600}
+  .ml-empty{
+    color:#64748b;
+    padding:4px 0 12px}
+  @media(max-width:600px){
+    .ml-hero{
+      padding:10px 14px;
+      h1{
+        font-size:22px}
+    }
+    .ml-crumbs{
+      font-size:15px;
+      padding:0}
+    .ml-tile{
+      padding:14px 16px}
+    .ml-panel dl>div{
+      grid-template-columns:1fr;
+      gap:4px}
+  }
+}
+
+// Remove excess top spacing from the library breadcrumb itself.
+.btr-sales .material-library > .ml-crumbs {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.btr-sales .material-library {
+ .ml-attribute-filters { margin-bottom:14px; }
+ .ml-example-grid { grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); }
+ .ml-example-tile { overflow:hidden; }
+ .ml-card-photo { aspect-ratio:4/3; background:#eef2f5; border-radius:5px; display:flex; align-items:center; justify-content:center; overflow:hidden; color:#64748b; font-size:13px; text-align:center; }
+ .ml-card-photo img { width:100%; height:100%; object-fit:contain; display:block; }
+ .ml-example-tile > .ml-code { font-size:13px; }
+ .ml-example-tile > h3 { font-weight:600; }
+ .ml-attribute-tags { display:flex; flex-wrap:wrap; gap:5px; }
+ .ml-attribute-tags span { background:#f4f6f8; border:1px solid #d8e0e8; border-radius:4px; padding:3px 6px; font-size:12px; color:#475569; }
+}

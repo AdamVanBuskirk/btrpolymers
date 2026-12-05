@@ -1,0 +1,11 @@
+.btr-sales .sales-example-management {
+ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+ .sales-admin-form form { max-width: 100%; }
+ .sales-example-group { margin: 14px 0; padding: 12px; border: 1px solid #d8e0e8; border-radius: 5px; }
+ .sales-example-group small { margin-left: 10px; color: #64748b; }
+ .sales-example-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+ .sales-example-options button { border: 1px solid #d8e0e8; background: white; color: #091c29; padding: 7px 12px; border-radius: 5px; cursor: pointer; }
+ .sales-example-options button.selected { background: #091c29; color: #79d447; border-color: #091c29; }
+ .sales-example-options button:focus-visible { outline: 2px solid #347c20; outline-offset: 2px; }
+ .sales-admin-filters { flex-wrap: wrap; }
+}

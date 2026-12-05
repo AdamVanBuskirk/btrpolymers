@@ -1,0 +1,17 @@
+.btr-sales .knowledge-management {
+ .knowledge-selectors { display:flex; flex-wrap:wrap; gap:16px; margin:16px 0; }
+ .knowledge-selectors label { display:flex; flex-direction:column; gap:6px; flex:1; min-width:180px; }
+ select { padding:9px; border:1px solid #d8e0e8; border-radius:5px; background:white; color:#101828; }
+ .knowledge-layout { display:grid; grid-template-columns:minmax(180px, 260px) minmax(0,1fr); gap:16px; }
+ .knowledge-layout nav,.knowledge-panel { background:white; border:1px solid #d8e0e8; border-radius:9px; padding:12px; }
+ .knowledge-layout nav button { display:block; width:100%; text-align:left; border:0; background:white; color:#091c29; padding:10px; border-radius:5px; cursor:pointer; }
+ .knowledge-layout nav button.active { background:#e2f4d7; }
+ .knowledge-layout nav small { display:block; color:#64748b; margin-top:4px; text-transform:capitalize; }
+ .knowledge-editor { border:1px solid #d8e0e8; border-radius:5px; overflow:hidden; }
+ .knowledge-toolbar { display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#f4f6f8; }
+ .knowledge-toolbar button { background:white; color:#091c29; border:1px solid #d8e0e8; border-radius:4px; padding:6px; cursor:pointer; }
+ .tiptap { min-height:240px; padding:16px; outline:none; overflow-wrap:anywhere; }
+ .tiptap ul,.tiptap ol { padding-left:24px; }
+ fieldset { border:0; padding:0; margin:0; min-width:0; }
+ @media(max-width:760px) { .knowledge-layout { grid-template-columns:1fr; } }
+}

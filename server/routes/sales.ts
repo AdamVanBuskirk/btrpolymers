@@ -1,4 +1,6 @@
 import { Router, Response } from 'express';
+import salesMaterialsRouter from './salesMaterials';
+import salesMaterialLibraryRouter from './salesMaterialLibrary';
 
 import {
   SalesRequest,
@@ -261,6 +263,9 @@ router.post(
   }
 );
 
+// Employee-facing Material Library (authenticated active sales users).
+router.use('/materials', salesMaterialLibraryRouter);
+
 // Everything below requires an active administrator.
 
 router.use(
@@ -269,6 +274,9 @@ router.use(
   requireSalesUser,
   requireSalesAdmin
 );
+
+// Material Administration (inherits administrator middleware above).
+router.use('/admin/materials', salesMaterialsRouter);
 
 // List registered and pending users.
 router.get('/admin/users', async (_req, res) => {
@@ -448,12 +456,8 @@ router.patch(
           updated_at: new Date().toISOString(),
         })
         .eq('id', id)
-.select(
-  type === 'user'
-    ? registeredUserFields
-    : userFields
-)
-.maybeSingle();
+.select('*')
+        .maybeSingle();
 
       if (error) return serverError(res);
 
@@ -464,7 +468,17 @@ router.patch(
       }
 
       return res.json({
-        ...data,
+        id: data.id,
+        email: data.email,
+        first_name: data.first_name,
+        last_name: data.last_name,
+        role: data.role,
+        is_active: data.is_active,
+        created_at: data.created_at,
+        updated_at: data.updated_at,
+        ...(type === 'user'
+          ? { avatar_url: data.avatar_url }
+          : {}),
         type,
       });
     } catch {
