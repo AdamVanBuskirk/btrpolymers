@@ -5,6 +5,12 @@ const router = Router();
 router.use(requireIdentity, requireSalesUser);
 router.use((_req,res,next)=>{res.set('Cache-Control','private, no-store');next();});
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+async function viewingUrl(row:any):Promise<string|null>{
+ if(row.external_url)return row.external_url;
+ if(!row.storage_path)return null;
+ const signed=await salesDb.storage.from('sales-material-media').createSignedUrl(row.storage_path,900);
+ return signed.data?.signedUrl??null;
+}
 const prefix = 'sales_material_';
 // Explicit paging avoids PostgREST's default 1000-row truncation.
 async function rows(table:string, fields:string, filters:Record<string,string|boolean>={}) {
@@ -21,7 +27,7 @@ async function rows(table:string, fields:string, filters:Record<string,string|bo
 }
 function fail(res:Response,e:unknown){console.error('Material library:',e);res.status(500).json({message:'Unable to load material library.'});}
 const taxonomyFields='id,code,name,description,sort_order';
-const exampleFields='id,grade_id,title,description,sort_order,identification_confidence';
+const exampleFields='id,grade_id,supplier_id,sales_suppliers(name),title,description,sort_order,identification_confidence';
 const sort=(a:any,b:any)=>a.sort_order-b.sort_order || String(a.name||a.title||'').localeCompare(String(b.name||b.title||''));
 async function taxonomy(){
  const [families,allGrades]=await Promise.all([rows('families',taxonomyFields,{is_active:true}),rows('grades',taxonomyFields+',family_id',{is_active:true})]);
@@ -45,7 +51,7 @@ async function enrichExamples(items:any[]){
   rows('attribute_groups','id,name,sort_order',{is_active:true}),
   rows('attribute_values','id,attribute_group_id,name,sort_order',{is_active:true}),
   rows('example_attributes','example_id,attribute_value_id'),
-  rows('example_media','id,example_id,storage_path,caption,sort_order,is_primary',{media_type:'image'})
+  rows('example_media','id,example_id,storage_path,external_url,caption,sort_order,is_primary',{media_type:'image'})
  ]);
  const groupIds=new Set(groups.map(g=>g.id));
  const activeValues=values.filter(v=>groupIds.has(v.attribute_group_id));
@@ -58,9 +64,9 @@ async function enrichExamples(items:any[]){
  // Limit concurrent storage requests; no storage paths are returned.
  for(let i=0;i<items.length;i+=12){enriched.push(...await Promise.all(items.slice(i,i+12).map(async e=>{
   const m=photos.get(e.id);let thumbnail_url:string|null=null;
-  if(m){const {data,error}=await salesDb.storage.from('sales-material-media').createSignedUrl(m.storage_path,900);if(error)console.error('Library thumbnail signing:',error);thumbnail_url=data?.signedUrl??null;}
+  if(m)thumbnail_url=await viewingUrl(m);
   const attribute_value_ids=Array.from(selected.get(e.id)||[]);
-  return {...e,thumbnail_url,thumbnail_caption:m?.caption||'',attribute_value_ids,attribute_labels:attribute_value_ids.map(id=>valueMap.get(id)?.name||'')};
+  const {sales_suppliers,...safe}=e;return {...safe,supplier_name:sales_suppliers?.name??null,thumbnail_url,thumbnail_caption:m?.caption||'',attribute_value_ids,attribute_labels:attribute_value_ids.map(id=>valueMap.get(id)?.name||'')};
  })));}
  const used=new Set(enriched.flatMap(e=>e.attribute_value_ids));
  return {examples:enriched,attribute_groups:groups.sort(sort).map(g=>({...g,values:activeValues.filter(v=>v.attribute_group_id===g.id&&used.has(v.id)).sort(sort)})).filter(g=>g.values.length)};
@@ -72,7 +78,11 @@ router.get('/',async(_req,res)=>{try{
 router.get('/families/:id',async(req,res)=>{try{
  if(!uuid.test(req.params.id))return res.status(400).json({message:'Invalid family ID.'});
  const t=await taxonomy();const family=t.families.find(f=>f.id===req.params.id);if(!family)return res.status(404).json({message:'Family not found.'});
- res.json({family,grades:t.grades.filter(g=>g.family_id===family.id),knowledge:await knowledge('family_id',family.id)});
+ const grades=t.grades.filter(g=>g.family_id===family.id);
+ const [k,published]=await Promise.all([knowledge('family_id',family.id),rows('examples','id,grade_id,supplier_id',{is_active:true,status:'published'})]);
+ const counts=new Map<string,number>();
+ for(const e of published) counts.set(e.grade_id,(counts.get(e.grade_id)||0)+1);
+ res.json({family,grades:grades.map(g=>({...g,example_count:counts.get(g.id)||0,supplier_count:new Set(published.filter(e=>e.grade_id===g.id&&e.supplier_id).map(e=>e.supplier_id)).size})),knowledge:k});
 }catch(e){fail(res,e);}});
 router.get('/grades/:id',async(req,res)=>{try{
  if(!uuid.test(req.params.id))return res.status(400).json({message:'Invalid grade ID.'});
@@ -89,10 +99,10 @@ router.get('/examples/:id',async(req,res)=>{try{
  rows('example_attributes','attribute_value_id',{example_id:example.id}),
  rows('attribute_groups','id,name,sort_order',{is_active:true}),
  rows('attribute_values','id,attribute_group_id,name,sort_order',{is_active:true}),
- rows('example_media','id,storage_path,media_type,mime_type,caption,sort_order,is_primary',{example_id:example.id}),observations('example_id',example.id)]);
+ rows('example_media','id,storage_path,external_url,embed_provider,media_type,mime_type,caption,sort_order,is_primary',{example_id:example.id}),observations('example_id',example.id)]);
  const selected=new Set(links.map(l=>l.attribute_value_id));
  const attributes=groups.sort(sort).map(g=>({...g,values:values.filter(v=>v.attribute_group_id===g.id&&selected.has(v.id)).sort(sort)})).filter(g=>g.values.length);
- const signed=await Promise.all(media.sort(sort).map(async m=>{const {storage_path,...metadata}=m;const {data,error}=await salesDb.storage.from('sales-material-media').createSignedUrl(storage_path,900);if(error)console.error('Library media signing:',error);return {...metadata,signed_url:data?.signedUrl??null};}));
- res.json({example,grade,family:t.families.find(f=>f.id===grade.family_id),attributes,media:signed,observations:o});
+ const signed=await Promise.all(media.sort(sort).map(async m=>{const {storage_path,external_url,...metadata}=m;return {...metadata,signed_url:await viewingUrl(m)};}));
+ const {sales_suppliers,...safe}=example;res.json({example:{...safe,supplier_name:sales_suppliers?.name??null},grade,family:t.families.find(f=>f.id===grade.family_id),attributes,media:signed,observations:o});
 }catch(e){fail(res,e);}});
 export default router;

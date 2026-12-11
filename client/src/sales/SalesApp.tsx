@@ -37,6 +37,7 @@ import MaterialManagement
 import MaterialLibrary 
   from './modules/materials/MaterialLibrary';
 
+import SupplierManagement from './modules/admin/suppliers/SupplierManagement';
 import './core/styles/sales.scss';
 import './core/styles/sales-layout.scss';
 import './core/styles/sales-components.scss';
@@ -166,6 +167,7 @@ export default function SalesApp() {
     element={<MaterialManagement />}
     />
 
+    <Route path="suppliers" element={<SupplierManagement />} />
     <Route
       path="training"
       element={

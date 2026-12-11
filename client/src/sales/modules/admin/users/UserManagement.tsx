@@ -7,6 +7,8 @@ import {
   Plus,
   Search,
   Pencil,
+  Trash2,
+  RotateCcw,
   UserMinus,
   UserCheck,
   Users,
@@ -416,45 +418,25 @@ export default function UserManagement() {
                       <td>
 
                         <div className="sales-user-actions">
-
-                          <button
-                            onClick={() => openEdit(user)}
-                            disabled={busy}
-                            title="Edit user"
-                          >
-                            <Pencil size={15} />
-                            Edit
+                          <button type="button" className="sales-row-icon"
+                            onClick={() => openEdit(user)} disabled={busy}
+                            title="Edit user" aria-label="Edit user">
+                            <Pencil size={17} />
                           </button>
-
-                          {!isSelf && (
-                            user.type === 'invitation' ||
-                            user.is_active
-                              ? (
-                                <button
-                                  className="danger"
-                                  disabled={busy}
-                                  onClick={() => remove(user)}
-                                >
-                                  <UserMinus size={15} />
-
-                                  {user.type === 'invitation'
-                                    ? 'Remove'
-                                    : 'Deactivate'}
-                                </button>
-                              )
-                              : (
-                                <button
-                                  disabled={busy}
-                                  onClick={() =>
-                                    reactivate(user)
-                                  }
-                                >
-                                  <UserCheck size={15} />
-                                  Reactivate
-                                </button>
-                              )
-                          )}
-
+                          {!isSelf && (user.type === 'invitation' || user.is_active ? (
+                            <button type="button" className="sales-row-icon danger"
+                              disabled={busy} onClick={() => remove(user)}
+                              title={user.type === 'invitation' ? 'Remove invitation' : 'Deactivate user'}
+                              aria-label={user.type === 'invitation' ? 'Remove invitation' : 'Deactivate user'}>
+                              <Trash2 size={17} />
+                            </button>
+                          ) : (
+                            <button type="button" className="sales-row-icon restore"
+                              disabled={busy} onClick={() => reactivate(user)}
+                              title="Reactivate user" aria-label="Reactivate user">
+                              <RotateCcw size={17} />
+                            </button>
+                          ))}
                         </div>
 
                       </td>

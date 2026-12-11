@@ -1,6 +1,9 @@
+import { Pencil as RowPencil, Trash2 as RowTrash, RotateCcw as RowRestore } from 'lucide-react';
 import React, { useEffect, useState, useCallback } from 'react';
-import { Layers, List, CheckCircle, Archive, Plus, Search, RefreshCw, Pencil } from 'lucide-react';
+import { Image as ImageIcon, Video as VideoIcon, Layers, List, CheckCircle, Archive, Plus, Search, RefreshCw } from 'lucide-react';
 import { useTableSort } from './useTableSort';
+import { examplesApi, MaterialExample } from './examplesApi';
+import './examples.scss';
 import { materialsApi } from './materialsApi';
 import { MaterialFamily, MaterialGrade, MaterialInput, MaterialStatusFilter } from './materialsTypes';
 import MaterialFamilyForm from './MaterialFamilyForm';
@@ -12,6 +15,7 @@ const message = (e: unknown) => e instanceof Error ? e.message : 'Unable to comp
 const payload = (m: Material): MaterialInput => ({ code: m.code, name: m.name, description: m.description, sort_order: m.sort_order, is_active: m.is_active });
 
 export function MaterialRecords({ grade = false }: { grade?: boolean }) {
+  const [examples,setExamples]=useState<MaterialExample[]>([]);
   const [families, setFamilies] = useState<MaterialFamily[]>([]);
   const [grades, setGrades] = useState<MaterialGrade[]>([]);
   const [query, setQuery] = useState('');
@@ -27,14 +31,17 @@ export function MaterialRecords({ grade = false }: { grade?: boolean }) {
   const load = useCallback(async () => {
     setLoading(true); setError('');
     try {
-      const [f, g] = await Promise.all([materialsApi.families.list(), materialsApi.grades.list()]);
+      const [f, g, e] = await Promise.all([materialsApi.families.list(), materialsApi.grades.list(), examplesApi.list()]);
+      setExamples(e);
       setFamilies(f); setGrades(g);
     } catch (e) { setError(message(e)); }
     finally { setLoading(false); }
   }, []);
   useEffect(() => { void load(); }, [load]);
   const familyName = (id: string) => families.find(f => f.id === id);
+  const mediaCount=(m:Material,key:'image_count'|'video_count')=>examples.reduce((n,e)=>n+((isGrade(m)?e.grade_id===m.id:grades.some(g=>g.id===e.grade_id&&g.family_id===m.id))?(e[key]??0):0),0);
   const sorting = useTableSort<Material>({
+    images:m=>mediaCount(m,'image_count'), videos:m=>mediaCount(m,'video_count'),
     code: m => m.code, name: m => m.name, order: m => m.sort_order,
     status: m => m.is_active ? 'Active' : 'Inactive',
     related: m => isGrade(m) ? familyName(m.family_id)?.code ?? 'Unknown' : grades.filter(g => g.family_id === m.id).length,
@@ -91,9 +98,9 @@ export function MaterialRecords({ grade = false }: { grade?: boolean }) {
       <select aria-label="Filter by status" value={status} onChange={e => setStatus(e.target.value as MaterialStatusFilter)}><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
       <button type="button" className="sales-admin-secondary" disabled={locked} onClick={() => void load()}><RefreshCw size={16}/> Refresh</button>
     </div>
-    {loading ? <div className="sales-admin-empty">Loading materials…</div> : !filtered.length ? <div className="sales-admin-empty">No matching materials found.</div> : <div className="sales-admin-table-scroll"><table className="sales-admin-table"><thead><tr>{sorting.header('code','Code')}{sorting.header('name','Name')}{sorting.header('related',grade ? 'Family' : 'Grades')}{sorting.header('order','Order')}{sorting.header('status','Status')}<th>Actions</th></tr></thead><tbody>{filtered.map(m => {
+    {loading ? <div className="sales-admin-empty">Loading materials…</div> : !filtered.length ? <div className="sales-admin-empty">No matching materials found.</div> : <div className="sales-admin-table-scroll"><table className="sales-admin-table"><thead><tr>{sorting.header('code','Code')}{sorting.header('name','Name')}{sorting.header('related',grade ? 'Family' : 'Grades')}{sorting.header('images','Images')}{sorting.header('videos','Videos')}{sorting.header('order','Order')}{sorting.header('status','Status')}<th>Actions</th></tr></thead><tbody>{filtered.map(m => {
       const family = isGrade(m) ? familyName(m.family_id) : undefined;
-      return <tr key={m.id}><td className="sales-material-code">{m.code}</td><td><strong>{m.name}</strong>{m.description && <small className="sales-material-description" title={m.description}>{m.description}</small>}</td><td>{grade ? <><span className="sales-material-family-code">{family?.code ?? 'Unknown'}</span>{family && !family.is_active && <small>Inactive family</small>}</> : grades.filter(g => g.family_id === m.id).length}</td><td>{m.sort_order}</td><td><span className={`sales-user-status ${m.is_active ? 'active' : 'inactive'}`}>{m.is_active ? 'Active' : 'Inactive'}</span></td><td><div className="sales-user-actions"><button type="button" disabled={locked} onClick={() => {setNotice(''); setEditing(m);}}><Pencil size={14}/> Edit</button><button type="button" className={m.is_active ? 'danger' : ''} disabled={locked} onClick={() => void toggle(m)}>{m.is_active ? 'Deactivate' : 'Activate'}</button></div></td></tr>;
+      return <tr key={m.id}><td className="sales-material-code">{m.code}</td><td><strong>{m.name}</strong>{m.description && <small className="sales-material-description" title={m.description}>{m.description}</small>}</td><td>{grade ? <><span className="sales-material-family-code">{family?.code ?? 'Unknown'}</span>{family && !family.is_active && <small>Inactive family</small>}</> : grades.filter(g => g.family_id === m.id).length}</td><td><span className={`sales-media-count ${mediaCount(m,'image_count')?'has-media':''}`}><ImageIcon size={15}/>{mediaCount(m,'image_count')}</span></td><td><span className={`sales-media-count ${mediaCount(m,'video_count')?'has-media':''}`}><VideoIcon size={15}/>{mediaCount(m,'video_count')}</span></td><td>{m.sort_order}</td><td><span className={`sales-user-status ${m.is_active ? 'active' : 'inactive'}`}>{m.is_active ? 'Active' : 'Inactive'}</span></td><td><div className="sales-user-actions"><button className="sales-row-icon" title="Edit" aria-label="Edit" type="button" disabled={locked} onClick={() => {setNotice(''); setEditing(m);}}><RowPencil size={17}/></button><button type="button" className={`sales-row-icon ${m.is_active ? 'danger' : 'restore'}`} title={m.is_active ? 'Deactivate' : 'Activate'} aria-label={m.is_active ? 'Deactivate' : 'Activate'} disabled={locked} onClick={() => void toggle(m)}>{m.is_active ? <RowTrash size={17}/> : <RowRestore size={17}/>}</button></div></td></tr>;
     })}</tbody></table></div>}
     <div className="sales-admin-table-footer">Showing {filtered.length} of {records.length} records</div></div>
   </section>;

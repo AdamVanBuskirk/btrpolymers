@@ -1,4 +1,3 @@
-
 import React, { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -307,6 +306,33 @@ function Footer({ style }: Props) {
                         />
                     </div>
 
+                    <div className="footerLocations">
+                        <h3 className="btr-footer-heading">
+                            Locations
+                        </h3>
+
+                        <div className="btr-location">
+                            <div className="btr-location-title">
+                                Office &amp; Operations
+                            </div>
+                            <address>
+                                995 Home Ave<br />
+                                Akron, OH 44310
+                            </address>
+                        </div>
+
+                        <div className="btr-location">
+                            <div className="btr-location-title">
+                                Billing
+                            </div>
+                            <address>
+                                118 W Streetsboro Rd<br />
+                                Suite 256<br />
+                                Hudson, OH 44236
+                            </address>
+                        </div>
+                    </div>
+
                     <div className="footerMiddle">
                         <h3 className="btr-footer-heading">
                             Who We Are
@@ -361,32 +387,15 @@ function Footer({ style }: Props) {
                         </div>
                     </div>
 
-                    <div className="footerLocations">
-                        <h3 className="btr-footer-heading">
-                            Locations
-                        </h3>
-
-                        <div className="btr-location">
-                            <div className="btr-location-title">
-                                Office &amp; Operations
-                            </div>
-                            <address>
-                                995 Home Ave<br />
-                                Akron, OH 44310
-                            </address>
-                        </div>
-
-                        <div className="btr-location">
-                            <div className="btr-location-title">
-                                Billing
-                            </div>
-                            <address>
-                                118 W Streetsboro Rd<br />
-                                Suite 256<br />
-                                Hudson, OH 44236
-                            </address>
+                    <div className="footerTeam">
+                        <h3 className="btr-footer-heading">Team Members</h3>
+                        <div className="btr-footer-links">
+                            <Link className="footerLink" to="/admin/login">Blog Admin</Link>
+                            <Link className="footerLink" to="/sales/login">Sales Platform</Link>
                         </div>
                     </div>
+
+
 
                 </div>
             </div>

@@ -1,8 +1,9 @@
 import { supabase } from '../../../../Core/supabase';
 import { salesRequest, SalesApiError } from '../../../core/api/salesApi';
-export interface MaterialMedia { id:string; example_id:string; original_filename:string; media_type:'image'|'video'; mime_type:string; size_bytes:number; caption:string; sort_order:number; is_primary:boolean; signed_url:string|null; }
+export interface MaterialMedia { id:string; example_id:string; original_filename:string; media_type:'image'|'video'; mime_type:string|null; size_bytes:number|null; external_url?:string|null; embed_provider?:'youtube'|'vimeo'|null; caption:string; sort_order:number; is_primary:boolean; signed_url:string|null; }
 const path=(id:string)=>`/admin/materials/examples/${encodeURIComponent(id)}/media`;
 export const mediaApi={
+ link:(id:string,url:string,media_type:'image'|'video',caption:string)=>salesRequest<MaterialMedia>(`${path(id)}/link`,{method:'POST',body:JSON.stringify({url,media_type,caption})}),
  list:(id:string)=>salesRequest<MaterialMedia[]>(path(id)),
  update:(id:string,m:string,caption:string,sort_order:number)=>salesRequest<MaterialMedia>(`${path(id)}/${m}`,{method:'PATCH',body:JSON.stringify({caption,sort_order})}),
  primary:(id:string,m:string)=>salesRequest(`${path(id)}/${m}/primary`,{method:'PUT'}),

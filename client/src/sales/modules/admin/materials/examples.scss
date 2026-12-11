@@ -9,3 +9,5 @@
  .sales-example-options button:focus-visible { outline: 2px solid #347c20; outline-offset: 2px; }
  .sales-admin-filters { flex-wrap: wrap; }
 }
+
+.btr-sales .sales-media-count { display:inline-flex; align-items:center; gap:6px; color:#94a3b8; font-variant-numeric:tabular-nums; &.has-media { color:#347c20; } }

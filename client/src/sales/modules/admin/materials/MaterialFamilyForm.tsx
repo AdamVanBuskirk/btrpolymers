@@ -1,5 +1,5 @@
+import SalesModal from '../../../core/components/SalesModal';
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
 import { MaterialFamily, MaterialInput } from './materialsTypes';
 
 export interface MaterialFormProps {
@@ -35,16 +35,11 @@ export default function MaterialFamilyForm({ initial, initialFamilyId, families 
     } catch (err) { setError(err instanceof Error ? err.message : 'Unable to save material.'); }
     finally { setBusy(false); }
   }
-  return <div className="sales-admin-form">
-    <div className="sales-admin-form-header"><div><h2>{initial ? 'Edit' : 'Add'} {label}</h2><p>Enter the material classification details.</p></div><button type="button" aria-label="Close form" disabled={busy} className="sales-admin-icon-button" onClick={onClose}><X size={20}/></button></div>
-    {error && <div className="sales-admin-error" role="alert">{error}</div>}
-    <form onSubmit={submit}>
+  return <SalesModal title={`${initial ? 'Edit' : 'Add'} ${label}`} size="medium" busy={busy} onClose={onClose} onSubmit={submit} footer={<><button type="button" className="sales-admin-secondary" disabled={busy} onClick={onClose}>Cancel</button><button type="submit" className="sales-admin-primary" disabled={busy}>Save</button></>}>{error&&<div className="sales-admin-error" role="alert">{error}</div>}
       {grade && <label>Resin Family<select required disabled={busy} value={familyId} onChange={e => setFamilyId(e.target.value)}><option value="">Select a family</option>{families.map(f => <option key={f.id} value={f.id}>{f.code} — {f.name}{!f.is_active ? ' (Inactive)' : ''}</option>)}</select></label>}
       <div className="sales-admin-form-grid"><label>Code<input required maxLength={30} disabled={busy} value={code} onChange={e => setCode(e.target.value.toUpperCase())}/></label><label>Name<input required maxLength={150} disabled={busy} value={name} onChange={e => setName(e.target.value)}/></label></div>
       <label>Description<textarea maxLength={10000} disabled={busy} value={description} onChange={e => setDescription(e.target.value)}/></label>
       <label>Display Order<input type="number" required min={0} max={2147483647} step={1} disabled={busy} value={order} onChange={e => setOrder(e.target.value)}/></label>
       <label className="sales-admin-checkbox"><input type="checkbox" checked={active} disabled={busy} onChange={e => setActive(e.target.checked)}/> Active</label>
-      <div className="sales-admin-form-actions"><button type="button" className="sales-admin-secondary" disabled={busy} onClick={onClose}>Cancel</button><button type="submit" className="sales-admin-primary" disabled={busy}>{busy ? 'Saving…' : 'Save'}</button></div>
-    </form>
-  </div>;
+      </SalesModal>;
 }

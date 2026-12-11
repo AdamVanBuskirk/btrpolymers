@@ -1,0 +1,18 @@
+ .btr-sales dialog.sales-modal {
+  position: fixed; inset: 0; margin: auto; padding: 0; border: 1px solid #d8e0e8;
+  border-radius: 10px; background: #fff; color: #101828; width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px); overflow: hidden; box-shadow: 0 24px 80px #091c2940;
+  &::backdrop { background: rgba(9,28,41,.58); }
+  &.sales-modal--small { width: min(480px, calc(100vw - 32px)); }
+  &.sales-modal--large { width: min(1000px, calc(100vw - 32px)); }
+  &.sales-modal--full { width: calc(100vw - 32px); }
+  .sales-modal-form { display: flex; flex-direction: column; max-height: calc(100dvh - 34px); margin: 0; padding: 0; border: 0; box-shadow: none; gap: 0; }
+  .sales-modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px; border-bottom: 1px solid #d8e0e8; flex-shrink: 0; }
+  .sales-modal-header h2 { margin: 0; font-size: 21px; color: #091c29; }
+  .sales-modal-header p { margin: 6px 0 0; color: #64748b; font-size: 13px; }
+  .sales-modal-close { background: transparent; border: 0; color: #64748b; cursor: pointer; padding: 4px; }
+  .sales-modal-body { padding: 24px; overflow: auto; min-height: 0; overscroll-behavior: contain; }
+  .sales-modal-body fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 16px; }
+  .sales-modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; border-top: 1px solid #d8e0e8; flex-shrink: 0; background: #f8fafc; }
+  @media(max-width: 600px) { .sales-modal-header, .sales-modal-body, .sales-modal-footer { padding: 16px; } .sales-admin-form-grid { grid-template-columns: 1fr; } }
+}

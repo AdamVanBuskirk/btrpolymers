@@ -25,3 +25,10 @@
  button { cursor: pointer; } button:disabled { cursor: not-allowed; opacity: .55; }
  @media(max-width: 600px) { .sales-media-grid { grid-template-columns: 1fr; } }
 }
+
+.btr-sales .sales-media-source-tabs {display:flex;gap:8px;margin:12px 0;}
+.btr-sales .sales-media-source-tabs button {padding:10px 16px;border:1px solid #d8e0e8;border-radius:5px;background:white;color:#64748b;cursor:pointer;}
+.btr-sales .sales-media-source-tabs button[aria-pressed="true"] {background:#091c29;color:#79d447;}
+.btr-sales .sales-media-link-form {display:grid;gap:12px;padding:16px;border:1px solid #d8e0e8;border-radius:8px;background:white;}
+.btr-sales .sales-media-link-form label {display:grid;gap:5px;}
+.btr-sales .sales-media-grid iframe {width:100%;aspect-ratio:4/3;border:0;}

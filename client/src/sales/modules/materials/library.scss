@@ -237,3 +237,168 @@
  .ml-attribute-tags { display:flex; flex-wrap:wrap; gap:5px; }
  .ml-attribute-tags span { background:#f4f6f8; border:1px solid #d8e0e8; border-radius:4px; padding:3px 6px; font-size:12px; color:#475569; }
 }
+
+
+// Resin family and grade tiles only; photograph cards retain their existing styling.
+.btr-sales .material-library {
+  .ml-taxonomy-tile {
+    border-top: 4px solid #79d447;
+    gap: 12px;
+    box-shadow: 0 2px 5px rgba(9,28,41,.04);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    > .ml-code {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #26343d 0%, #091c29 48%, #080c10 100%);
+      color: #fff;
+      border-radius: 999px;
+      padding: 5px 13px;
+      min-width: 48px;
+      box-sizing: border-box;
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    > h3 { font-weight: 500; }
+    .ml-taxonomy-stats {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .ml-taxonomy-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 3px;
+      min-width: 0;
+      text-align: center;
+      align-items: center;
+      background: #f4f6f8;
+      border-radius: 6px;
+      color: #091c29;
+      strong { font-size: 23px; line-height: 1.15; font-weight: 700; font-variant-numeric: tabular-nums; }
+      span { font-size: 12px; font-weight: 500; color: #475569; }
+    }
+    .ml-taxonomy-examples {
+      background: #edf8e7;
+      color: #347c20;
+      span { color: #347c20; }
+      &.ml-examples-low {
+        background: #fff4d6;
+        color: #946200;
+        span { color: #946200; }
+      }
+      &.ml-examples-empty {
+        background: #fde8e8;
+        color: #b42318;
+        span { color: #b42318; }
+      }
+    }
+    > .ml-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      span { font-size: 20px; line-height: 1; }
+    }
+    &:hover { border-color: #79d447; box-shadow: 0 6px 16px rgba(9,28,41,.10); transform: translateY(-2px); }
+    @media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }
+  }
+}
+
+.btr-sales .material-library .ml-gallery {
+ .ml-media { position:relative; padding-inline:48px; }
+ button.ml-gallery-arrow { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:#091c29; color:white; box-shadow:0 2px 8px #0002; &.previous {left:8px;} &.next {right:8px;} &:hover {background:#347c20;} }
+ .ml-gallery-caption {display:flex; justify-content:space-between; gap:12px; margin-top:8px; color:#64748b; font-size:13px;}
+ .ml-thumbs {position:relative; flex-wrap:nowrap; overflow-x:auto; padding:3px; button {flex:0 0 auto; &[aria-pressed="true"] {border-color:#347c20; box-shadow:0 0 0 1px #347c20;} }}
+ .ml-video-thumb {position:relative; width:80px; height:60px; display:grid; place-items:center; background:#eef2f5; color:#64748b; overflow:hidden; video {position:absolute; inset:0; width:100%; height:100%; object-fit:contain;} }
+ .ml-play-overlay {position:absolute; right:4px; bottom:4px; background:#091c29d9; color:white; border-radius:50%; width:23px; height:23px; display:grid; place-items:center;}
+}
+
+
+// Compact example detail only; other library pages retain their existing headers.
+.btr-sales .material-library .ml-example-detail {
+  .ml-crumbs { font-size: 13px; gap: 7px; margin-bottom: 6px; line-height: 1.4; }
+  .ml-example-heading { margin: 0 0 12px; }
+  .ml-example-heading h1 { font-size: 24px; line-height: 1.25; font-weight: 650; color: #091c29; overflow-wrap: anywhere; }
+  .ml-example-description { margin: 12px 0; color: #475569; }
+  .ml-gallery {
+    padding: 10px;
+    .ml-media {
+      height: clamp(180px, calc(100vh - 300px), 620px);
+      height: clamp(180px, calc(100dvh - 300px), 620px);
+      box-sizing: border-box;
+      img, video { max-height: 100%; max-width: 100%; object-fit: contain; }
+    }
+    .ml-gallery-toolbar { display: flex; align-items: center; gap: 12px; margin-top: 8px; min-width: 0; }
+    .ml-thumbs { flex: 1 1 auto; min-width: 0; margin: 0; }
+    .ml-thumbs button { min-width: 0; min-height: 0; }
+    .ml-thumbs img, .ml-video-thumb { width: 64px; height: 48px; }
+    .ml-gallery-tools { display: flex; align-items: center; gap: 10px; flex-shrink: 0; color: #64748b; font-size: 12px; white-space: nowrap; }
+    .ml-gallery-tools button { font-size: 12px; padding: 6px 9px; }
+    .ml-gallery-caption { margin: 6px 3px 0; font-size: 13px; }
+  }
+  @media (max-width: 600px) {
+    .ml-example-heading h1 { font-size: 20px; }
+    .ml-gallery { padding: 8px; }
+    .ml-gallery .ml-media { padding-inline: 38px; height: clamp(160px, 48vh, 400px); }
+    .ml-gallery .ml-gallery-toolbar { flex-wrap: wrap; gap: 6px; }
+    .ml-gallery .ml-thumbs { flex-basis: 100%; }
+    .ml-gallery .ml-gallery-tools { margin-left: auto; }
+  }
+}
+
+// Captions sit inside the photograph bounds, not across the gallery gutters.
+.btr-sales .material-library .ml-example-detail .ml-gallery {
+  .ml-captioned-photo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    max-width: 100%;
+    max-height: 100%;
+    min-width: 0;
+    height: auto;
+    overflow: hidden;
+    > img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: clamp(180px, calc(100vh - 300px), 620px);
+      max-height: clamp(180px, calc(100dvh - 300px), 620px);
+      object-fit: contain;
+    }
+  }
+  .ml-photo-caption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 30px 20px 16px;
+    background: linear-gradient(to bottom, transparent, rgba(9, 28, 41, .88) 38%, rgba(9, 28, 41, .96));
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.5;
+    font-weight: 500;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 55%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    text-shadow: 0 1px 2px #0008;
+  }
+  .ml-gallery-arrow { z-index: 2; }
+  .ml-gallery-caption { white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .ml-captioned-photo > img { max-height: clamp(160px, 48vh, 400px); }
+    .ml-photo-caption { padding: 18px 10px 10px; font-size: 12px; }
+  }
+}
+
+.btr-sales .ml-external-player {width:100%;height:100%;border:0;display:block;}
+
+.btr-sales .material-library { .ml-taxonomy-stats { grid-template-columns: none; grid-auto-columns: minmax(0,1fr); gap: 5px; } .ml-supplier { color:#64748b; font-size:13px; } }

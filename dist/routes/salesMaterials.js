@@ -19,7 +19,9 @@ const salesMaterialKnowledge_1 = __importDefault(require("./salesMaterialKnowled
 const salesMaterialExamples_1 = __importDefault(require("./salesMaterialExamples"));
 const salesMaterialMedia_1 = __importDefault(require("./salesMaterialMedia"));
 const salesMaterialIdentification_1 = __importDefault(require("./salesMaterialIdentification"));
+const salesSuppliers_1 = __importDefault(require("./salesSuppliers"));
 const router = (0, express_1.Router)();
+router.use('/suppliers', salesSuppliers_1.default);
 const familyTable = 'sales_material_families';
 const gradeTable = 'sales_material_grades';
 const materialFields = 'id,code,name,description,sort_order,is_active,created_at,updated_at';

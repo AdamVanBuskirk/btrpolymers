@@ -22,7 +22,7 @@ export default function MaterialManagement() {
   return <div className="sales-material-management">
     <div className="sales-admin-heading"><div><h2>Material Administration</h2><p>Manage resin families, material grades and material classifications.</p></div></div>
     <nav className="sales-material-tabs" aria-label="Material administration">
-      {tabs.map(({id,label,icon:Icon}) => <button key={id} type="button" className={activeTab === id ? 'active' : ''} aria-pressed={activeTab === id} onClick={() => { if (activeTab === 'examples' && id !== 'examples' && document.querySelector('[data-example-dirty="true"]') && !window.confirm('Discard unsaved example changes?')) return; if (activeTab !== 'knowledge' || id === 'knowledge' || !document.querySelector('[data-knowledge-dirty="true"]') || window.confirm('Discard unsaved knowledge changes?')) setActiveTab(id); }}><Icon size={17}/>{label}</button>)}
+      {tabs.map(({id,label,icon:Icon}) => <button key={id} type="button" className={activeTab === id ? 'active' : ''} aria-pressed={activeTab === id} onClick={() => setActiveTab(id)}><Icon size={17}/>{label}</button>)}
     </nav>
     {activeTab === 'families' && <MaterialFamilyManagement/>}
     {activeTab === 'grades' && <MaterialGradeManagement/>}

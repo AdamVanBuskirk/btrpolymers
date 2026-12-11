@@ -32,10 +32,10 @@ function fail(res, e) {
         console.error('Material examples:', e);
     res.status(status).json({ error: status === 500 ? 'Unable to process material example' : e.message || 'Invalid material example' });
 }
-const fields = 'id,grade_id,title,description,identification_notes,purchasing_notes,selling_notes,quality_notes,status,is_active,sort_order,created_at,updated_at,sales_material_example_attributes(attribute_value_id)';
+const fields = 'id,grade_id,supplier_id,title,description,identification_notes,purchasing_notes,selling_notes,quality_notes,status,is_active,sort_order,created_at,updated_at,sales_material_example_attributes(attribute_value_id),sales_material_example_media(media_type)';
 function flatten(row) {
-    const { sales_material_example_attributes: a } = row, rest = __rest(row, ["sales_material_example_attributes"]);
-    return Object.assign(Object.assign({}, rest), { attribute_value_ids: (a || []).map((x) => x.attribute_value_id) });
+    const { sales_material_example_attributes: a, sales_material_example_media: media } = row, rest = __rest(row, ["sales_material_example_attributes", "sales_material_example_media"]);
+    return Object.assign(Object.assign({}, rest), { image_count: (media || []).filter((m) => m.media_type === 'image').length, video_count: (media || []).filter((m) => m.media_type === 'video').length, attribute_value_ids: (a || []).map((x) => x.attribute_value_id) });
 }
 router.get('/examples', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {
@@ -88,7 +88,11 @@ function save(id, body, res) {
                 res.status(400).json({ error: 'Invalid example fields or attribute values' });
                 return;
             }
-            const data = Object.assign({ grade_id: body.grade_id, title: body.title.trim(), status: body.status, is_active: body.is_active, sort_order: body.sort_order }, Object.fromEntries(notes.map(k => [k, body[k]])));
+            if (body.supplier_id != null && !uuid(body.supplier_id)) {
+                res.status(400).json({ message: 'Invalid supplier' });
+                return;
+            }
+            const data = Object.assign(Object.assign(Object.assign({}, (body.supplier_id !== undefined ? { supplier_id: body.supplier_id } : {})), { grade_id: body.grade_id, title: body.title.trim(), status: body.status, is_active: body.is_active, sort_order: body.sort_order }), Object.fromEntries(notes.map(k => [k, body[k]])));
             const result = yield salesAuth_1.salesDb.rpc('sales_material_save_example', { p_id: id, p_data: data, p_values: [...new Set(body.attribute_value_ids)] });
             if (result.error) {
                 fail(res, result.error);
