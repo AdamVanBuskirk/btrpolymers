@@ -753,6 +753,16 @@ code {
 /* old pallet */
 /*$color-orange: #ffab4b;*/
 /*$color-dark-orange:#BA4A00;*/
+#login {
+  /*
+  #googleLoginDiv {
+      #container {
+          width: 100% !important;
+          margin: 0px auto;
+          padding:0px;
+      }
+  }*/
+}
 #login .social-block {
   vertical-align: top;
   width: 95%;
@@ -773,6 +783,7 @@ code {
 #login button {
   background-color: #5da03a;
   font-size: 20px;
+  /*padding: 20px 38px;*/
   padding: 10px 19px;
   color: #fff;
   border-radius: 25px;
@@ -786,189 +797,6 @@ code {
 #login .azureButton {
   width: 250px;
   margin: 0px auto;
-}
-
-/* Blog administration login — scoped to this screen. */
-.btr-blog-login {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 100vh;
-  min-height: 100dvh;
-  width: 100%;
-  background: #fff;
-  color: #101828;
-  text-align: left;
-}
-.btr-blog-login *, .btr-blog-login *::before, .btr-blog-login *::after {
-  box-sizing: border-box;
-}
-.btr-blog-login .blog-login-brand {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
-  padding: clamp(32px, 5vw, 80px);
-  background: #091c29;
-  color: #fff;
-}
-.btr-blog-login .blog-login-logo {
-  display: block;
-  width: 180px;
-  max-width: 100%;
-  height: auto;
-}
-.btr-blog-login .blog-login-eyebrow, .btr-blog-login .blog-login-footer {
-  color: #b6c5cf;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  line-height: 1.6;
-}
-.btr-blog-login .blog-login-eyebrow {
-  margin-top: 20px;
-}
-.btr-blog-login .blog-login-message {
-  max-width: 560px;
-}
-.btr-blog-login .blog-login-message h1 {
-  color: #fff;
-  font-size: clamp(34px, 4vw, 58px);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  font-weight: 700;
-  margin: 0 0 24px;
-}
-.btr-blog-login .blog-login-message h2 {
-  color: #79d447;
-  font-size: 30px;
-  font-weight: 700;
-  margin: 0 0 8px;
-}
-.btr-blog-login .blog-login-message p {
-  color: #c6d0d8;
-  font-size: 18px;
-  line-height: 1.65;
-  margin: 0;
-}
-.btr-blog-login .blog-login-green-line {
-  width: 64px;
-  height: 4px;
-  background: #79d447;
-  margin: 36px 0 24px;
-}
-.btr-blog-login .blog-login-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 32px;
-}
-.btr-blog-login .blog-login-form {
-  width: 100%;
-  max-width: 420px;
-}
-.btr-blog-login .blog-login-form h2 {
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: #091c29;
-  margin: 0 0 10px;
-}
-.btr-blog-login .blog-login-form form {
-  display: flex;
-  flex-direction: column;
-  margin: 28px 0 0;
-}
-.btr-blog-login .blog-login-form label {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  margin: 0 0 8px;
-  color: #101828;
-}
-.btr-blog-login .blog-login-form input {
-  display: block;
-  width: 100%;
-  max-width: none;
-  height: 46px;
-  margin: 0 0 20px;
-  padding: 10px 13px;
-  border: 1px solid #d8e0e8;
-  border-radius: 5px;
-  background: #fff;
-  color: #101828;
-  font: inherit;
-}
-.btr-blog-login .blog-login-form input:focus {
-  outline: 2px solid #79d447;
-  outline-offset: 1px;
-}
-.btr-blog-login .blog-login-form button {
-  width: 100%;
-  min-height: 46px;
-  border: 1px solid #79d447;
-  border-radius: 5px;
-  padding: 12px 18px;
-  background: #79d447;
-  color: #091c29;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.btr-blog-login .blog-login-form button:hover:not(:disabled) {
-  background: #68c438;
-  border-color: #68c438;
-}
-.btr-blog-login .blog-login-form button:focus-visible {
-  outline: 2px solid #347c20;
-  outline-offset: 3px;
-}
-.btr-blog-login .blog-login-form button:disabled {
-  opacity: 0.65;
-  cursor: wait;
-}
-.btr-blog-login .blog-login-muted {
-  color: #64748b;
-  font-size: 15px;
-  line-height: 1.6;
-  margin: 0;
-}
-.btr-blog-login .blog-login-error {
-  color: #991b1b;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: 5px;
-  padding: 12px;
-  margin-top: 20px;
-  overflow-wrap: anywhere;
-}
-.btr-blog-login .blog-login-notice {
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid #d8e0e8;
-  color: #64748b;
-  font-size: 13px;
-}
-@media (max-width: 768px) {
-  .btr-blog-login {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .btr-blog-login .blog-login-brand {
-    padding: 28px 24px;
-    gap: 0;
-  }
-  .btr-blog-login .blog-login-logo {
-    width: 140px;
-  }
-  .btr-blog-login .blog-login-eyebrow {
-    margin-top: 12px;
-  }
-  .btr-blog-login .blog-login-message, .btr-blog-login .blog-login-footer {
-    display: none;
-  }
-  .btr-blog-login .blog-login-content {
-    padding: 40px 24px;
-    align-items: flex-start;
-  }
 }
 
 /* new pallet */
