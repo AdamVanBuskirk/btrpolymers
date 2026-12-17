@@ -1,4 +1,5 @@
 import { Router, Response } from 'express';
+import salesPricingRouter, { adminPricingRouter } from './salesPricing';
 import salesMaterialsRouter from './salesMaterials';
 import salesMaterialLibraryRouter from './salesMaterialLibrary';
 
@@ -265,6 +266,7 @@ router.post(
 
 // Employee-facing Material Library (authenticated active sales users).
 router.use('/materials', salesMaterialLibraryRouter);
+router.use('/pricing', salesPricingRouter);
 
 // Everything below requires an active administrator.
 
@@ -277,6 +279,7 @@ router.use(
 
 // Material Administration (inherits administrator middleware above).
 router.use('/admin/materials', salesMaterialsRouter);
+router.use('/admin/pricing', adminPricingRouter);
 
 // List registered and pending users.
 router.get('/admin/users', async (_req, res) => {
