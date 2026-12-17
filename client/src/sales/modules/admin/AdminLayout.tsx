@@ -1,11 +1,12 @@
 import React from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Users, Layers, FileText, GraduationCap, Settings, Factory } from 'lucide-react';
+import { Users, Layers, FileText, GraduationCap, Settings, Factory, DollarSign } from 'lucide-react';
 import './admin.scss';
 const navigation = [
  {label:'Users',path:'/sales/admin/users',icon:Users},
  {label:'Materials',path:'/sales/admin/materials',icon:Layers},
  {label:'Suppliers',path:'/sales/admin/suppliers',icon:Factory},
+ {label:"Pricing",path:"/sales/admin/pricing",icon:DollarSign},
  {label:'Training',path:'/sales/admin/training',icon:GraduationCap},
  {label:'Content',path:'/sales/admin/content',icon:FileText},
  {label:'Settings',path:'/sales/admin/settings',icon:Settings},

@@ -1,0 +1,11 @@
+.sales-pricing-admin { .pricing-detail { margin-top: 24px; padding: 20px; border: 1px solid var(--sales-border); border-radius: 8px; background: white; } .pricing-detail .sales-admin-heading { margin-top: 24px; } .pricing-actions { display:flex; gap:8px; flex-wrap:wrap; } .pricing-empty { padding: 16px; margin:0; } }
+.sales-modal .pricing-assignment { border:1px solid var(--sales-border); border-radius:6px; padding:12px; margin:8px 0; }
+.sales-modal .pricing-option-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px 16px; margin-top:10px; }
+.sales-modal .pricing-option-grid .sales-admin-checkbox { display:flex; align-items:center; gap:8px; margin:0; min-width:0; font-weight:400; }
+.sales-modal .pricing-option-grid input[type=checkbox] { flex:none; margin:0; }
+.sales-modal .pricing-assignment { margin:8px 0; padding:12px; }
+.sales-modal .pricing-delete { background:#b42318; color:white; border-color:#b42318; }
+.sales-pricing-admin .pricing-detail h3 { font-size:1.15rem; font-weight:600; margin:0; }
+.sales-pricing-admin .pricing-detail .sales-admin-heading { margin:20px 0 12px; align-items:center; }
+.sales-pricing-admin .sales-user-actions { flex-wrap:nowrap; }
+.sales-pricing-admin .sales-admin-table td:last-child { white-space:nowrap; }

@@ -1,0 +1,28 @@
+.btr-sales .pricing-library {
+ .pl-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start;}
+ .pl-card {display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;}
+ .pl-ranges {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ .pl-ranges>div {background:var(--sales-green-light,#edf8e7);border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere;}
+ .pl-ranges strong {font-size:18px;color:var(--sales-navy,#091c29);}
+ .pl-note {font-size:13px;color:var(--sales-muted,#64748b);margin-bottom:12px;}
+ .pl-attributes summary {cursor:pointer;font-weight:600;}
+ .pl-attributes .ml-filters {margin-top:12px;margin-bottom:0;}
+ .pl-details {border-top:1px solid var(--sales-border,#d8e0e8);padding-top:12px;display:flex;flex-direction:column;gap:10px;}
+ .pl-example {display:flex;align-items:center;gap:10px;}
+ .pl-example img {width:72px;height:54px;object-fit:cover;border-radius:5px;}
+}
+.btr-sales .pricing-library {
+ .pl-calculator {margin-bottom:18px;scroll-margin-top:20px;}
+ .pl-calc-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+ .pl-calc-heading h2 {margin:0;}
+ .pl-calc-layout {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px;margin:14px 0;align-items:start;}
+ .pl-calc-inputs {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));align-items:start;}
+ .pl-calc-results {border:1px solid #d8e0e8;border-radius:9px;padding:16px;min-width:0;}
+ .pl-profit {background:#edf8e7;padding:14px;border-radius:6px;display:grid;gap:5px;}
+ .pl-profit strong {font-size:28px;color:#091c29;overflow-wrap:anywhere;}
+ .pl-profit.pl-loss {background:#fff1f0;}
+ .pl-profit.pl-loss strong {color:#a61b1b;}
+ .pl-calc-results dl {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:16px 0 0;font-size:13px;}
+ .pl-calc-results dt {font-weight:500;}
+ .pl-calc-results dd {margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+}

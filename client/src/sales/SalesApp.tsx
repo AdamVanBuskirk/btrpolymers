@@ -38,6 +38,8 @@ import MaterialLibrary
   from './modules/materials/MaterialLibrary';
 
 import SupplierManagement from './modules/admin/suppliers/SupplierManagement';
+import PricingLibrary from "./modules/pricing/PricingLibrary";
+import PricingManagement from "./modules/admin/pricing/PricingManagement";
 import './core/styles/sales.scss';
 import './core/styles/sales-layout.scss';
 import './core/styles/sales-components.scss';
@@ -66,12 +68,6 @@ const futureModules = [
     title: 'Training Catalog',
     description:
       'Develop your knowledge and sales skills.',
-  },
-  {
-    path: 'pricing',
-    title: 'Pricing Calculator',
-    description:
-      'Calculate material purchase prices and profitability.',
   },
   {
     path: 'selling-streams',
@@ -134,6 +130,7 @@ export default function SalesApp() {
               />
 
               <Route path="materials/*" element={<MaterialLibrary />} />
+              <Route path="pricing" element={<PricingLibrary />} />
 
               {futureModules.map(module => (
                 <Route
@@ -168,6 +165,7 @@ export default function SalesApp() {
     />
 
     <Route path="suppliers" element={<SupplierManagement />} />
+    <Route path="pricing" element={<PricingManagement />} />
     <Route
       path="training"
       element={
