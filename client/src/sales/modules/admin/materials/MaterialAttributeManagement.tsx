@@ -1,5 +1,7 @@
+import SalesModal from '../../../core/components/SalesModal';
+import { Pencil as RowPencil, Trash2 as RowTrash, RotateCcw as RowRestore } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
-import { Plus, RefreshCw, Search, X } from 'lucide-react';
+import { Plus, RefreshCw, Search } from 'lucide-react';
 import { useTableSort } from './useTableSort';
 import { attributesApi } from './attributesApi';
 import { AttributeGroup, AttributeValue } from './attributeTypes';
@@ -63,20 +65,17 @@ export default function MaterialAttributeManagement() {
   }
   const disabled = busy || loading || !!draft;
   function actions(kind: Draft['kind'], record: AttributeGroup | AttributeValue) {
-    return <div className="sales-user-actions"><button type="button" disabled={disabled} onClick={() => open(kind, record)}>Edit</button><button type="button" disabled={disabled} className={record.is_active ? 'danger' : ''} onClick={() => toggle(kind, record)}>{record.is_active ? 'Deactivate' : 'Reactivate'}</button></div>;
+    return <div className="sales-user-actions"><button className="sales-row-icon" title="Edit" aria-label="Edit" type="button" disabled={disabled} onClick={() => open(kind, record)}><RowPencil size={17}/></button><button type="button" disabled={disabled} className={`sales-row-icon ${record.is_active ? 'danger' : 'restore'}`} title={record.is_active ? 'Deactivate' : 'Reactivate'} aria-label={record.is_active ? 'Deactivate' : 'Reactivate'} onClick={() => toggle(kind, record)}>{record.is_active ? <RowTrash size={17}/> : <RowRestore size={17}/>}</button></div>;
   }
   const statusLabel = (active: boolean) => <span className={`sales-user-status ${active ? 'active' : 'inactive'}`}>{active ? 'Active' : 'Inactive'}</span>;
   function renderForm(draft: Draft) {
-    return <div className="sales-admin-form"><div className="sales-admin-form-header"><div><h2>{draft.id ? 'Edit' : 'Add'} Attribute {draft.kind === 'group' ? 'Group' : 'Value'}</h2></div><button type="button" aria-label="Close form" className="sales-admin-icon-button" disabled={busy} onClick={() => setDraft(null)}><X size={20}/></button></div>
-      {error && draft.kind === 'value' && <div className="sales-admin-error" role="alert">{error}</div>}
-      <form onSubmit={e => { e.preventDefault(); if (!busy) void persist(draft); }}>
+    return <SalesModal title={`${draft.id ? 'Edit' : 'Add'} Attribute ${draft.kind === 'group' ? 'Group' : 'Value'}`} size="medium" busy={busy} onClose={()=>setDraft(null)} onSubmit={e=>{e.preventDefault();if(!busy)void persist(draft);}} footer={<><button type="button" className="sales-admin-secondary" disabled={busy} onClick={()=>setDraft(null)}>Cancel</button><button type="submit" className="sales-admin-primary" disabled={busy}>Save</button></>}>{error&&<div className="sales-admin-error" role="alert">{error}</div>}
         <div className="sales-admin-form-grid"><label>Code<input required maxLength={50} disabled={busy} value={draft.code} onChange={e => setDraft({...draft, code:e.target.value.toUpperCase()})}/></label><label>Name<input required maxLength={150} disabled={busy} value={draft.name} onChange={e => setDraft({...draft, name:e.target.value})}/></label></div>
         {draft.kind === 'group' ? <label>Selection type<select disabled={busy} value={draft.selection_type} onChange={e => setDraft({...draft, selection_type:e.target.value === 'multiple' ? 'multiple' : 'single'})}><option value="single">Single</option><option value="multiple">Multiple</option></select></label> : <label>Attribute group<select required disabled={busy || !!draft.id} value={draft.attribute_group_id} onChange={e => setDraft({...draft, attribute_group_id:e.target.value})}>{groups.map(g => <option key={g.id} value={g.id}>{g.name}{g.is_active ? '' : ' (Inactive)'}</option>)}</select></label>}
         <label>Description<textarea maxLength={10000} disabled={busy} value={draft.description} onChange={e => setDraft({...draft, description:e.target.value})}/></label>
         <label>Display order<input type="number" min={0} max={2147483647} step={1} required disabled={busy} value={draft.sort_order} onChange={e => setDraft({...draft, sort_order:e.target.valueAsNumber})}/></label>
         <label className="sales-admin-checkbox"><input type="checkbox" disabled={busy} checked={draft.is_active} onChange={e => setDraft({...draft, is_active:e.target.checked})}/> Active</label>
-        <div className="sales-admin-form-actions"><button type="button" className="sales-admin-secondary" disabled={busy} onClick={() => setDraft(null)}>Cancel</button><button type="submit" className="sales-admin-primary" disabled={busy}>{busy ? 'Saving...' : 'Save'}</button></div>
-      </form></div>;
+        </SalesModal>;
   }
   return <section>
     <div className="sales-admin-heading"><div><h2>Material Attributes</h2><p>Configure reusable material characteristics and their values.</p></div><button className="sales-admin-primary" disabled={disabled} onClick={() => open('group')}><Plus size={16}/> Add Group</button></div>

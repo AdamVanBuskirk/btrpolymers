@@ -1,3 +1,4 @@
+
 import React, {
   createContext,
   useContext,
@@ -64,6 +65,10 @@ export function SalesAuthProvider({
     let mounted = true;
     let requestId = 0;
 
+    let currentUserId: string | null = null;
+    let verifiedUserId: string | null = null;
+    let avatarSynced = false;
+
     async function resolveSession(
       currentSession: Session | null
     ) {
@@ -71,105 +76,166 @@ export function SalesAuthProvider({
 
       const currentRequest = ++requestId;
 
-      setLoading(true);
+      const nextUserId =
+        currentSession?.user.id ?? null;
+
+      const userChanged =
+        currentUserId !== nextUserId;
+
+      if (userChanged) {
+        currentUserId = nextUserId;
+        verifiedUserId = null;
+        avatarSynced = false;
+      }
+
       setSession(currentSession);
-      setProfile(null);
-      setError(null);
 
       if (!currentSession) {
+        verifiedUserId = null;
+        avatarSynced = false;
+
+        setProfile(null);
+        setError(null);
         setLoading(false);
+
         return;
       }
 
-        try {
+      // Only block the application when access
+      // has not yet been verified for this user.
+      const requiresBlockingLoad =
+        verifiedUserId !== nextUserId;
+
+      if (requiresBlockingLoad) {
+        setLoading(true);
+        setProfile(null);
+        setError(null);
+      }
+
+      try {
         const data = await salesRequest<SalesUser>(
-            '/me',
-            {},
-            currentSession.access_token
+          '/me',
+          {},
+          currentSession.access_token
         );
 
         if (
-            !mounted ||
-            currentRequest !== requestId
+          !mounted ||
+          currentRequest !== requestId
         ) {
-            return;
+          return;
         }
 
         if (!data || !data.is_active) {
-            setError(
+          verifiedUserId = null;
+
+          setProfile(null);
+          setError(
             'Your account is not authorized to access the BTR Sales Platform.'
-            );
-            return;
+          );
+
+          return;
         }
+
+        verifiedUserId = nextUserId;
 
         setProfile(data);
+        setError(null);
 
-// Synchronize Google profile picture without
-// blocking access to the Sales Platform.
+        // Synchronize the Google avatar once per
+        // authenticated user session.
+        if (
+          currentSession.provider_token &&
+          !avatarSynced
+        ) {
+          avatarSynced = true;
 
-if (currentSession.provider_token) {
-  void salesRequest<{ avatar_url: string | null }>(
-    '/me/avatar',
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        provider_token: currentSession.provider_token,
-      }),
-    },
-    currentSession.access_token
-  )
-    .then(result => {
-      if (
-        mounted &&
-        currentRequest === requestId &&
-        result.avatar_url
-      ) {
-        setProfile(previous =>
-          previous?.id === data.id
-            ? {
-                ...previous,
-                avatar_url: result.avatar_url,
+          void salesRequest<{
+            avatar_url: string | null;
+          }>(
+            '/me/avatar',
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                provider_token:
+                  currentSession.provider_token,
+              }),
+            },
+            currentSession.access_token
+          )
+            .then(result => {
+              if (
+                mounted &&
+                currentUserId === nextUserId &&
+                result.avatar_url
+              ) {
+                setProfile(previous =>
+                  previous?.id === data.id
+                    ? {
+                        ...previous,
+                        avatar_url: result.avatar_url,
+                      }
+                    : previous
+                );
               }
-            : previous
-        );
-      }
-    })
-    .catch(() => {
-      // Avatar synchronization is optional.
-      // Never prevent login because of a missing picture.
-      console.warn('Google avatar synchronization unavailable.');
-    });
-}
+            })
+            .catch(() => {
+              console.warn(
+                'Google avatar synchronization unavailable.'
+              );
+            });
+        }
+      } catch (err) {
+        if (
+          !mounted ||
+          currentRequest !== requestId
+        ) {
+          return;
+        }
 
-        } catch (err) {
+        const accessDenied =
+          err instanceof SalesApiError &&
+          (err.status === 401 ||
+            err.status === 403);
+
         if (
-            mounted &&
-            currentRequest === requestId
+          requiresBlockingLoad ||
+          accessDenied
         ) {
-            setError(
+          verifiedUserId = null;
+
+          setProfile(null);
+          setError(
             err instanceof SalesApiError
-                ? err.message
-                : 'Unable to verify your sales platform access.'
-            );
+              ? err.message
+              : 'Unable to verify your sales platform access.'
+          );
+        } else {
+          // A temporary network or server error
+          // should not destroy an active workspace.
+          console.warn(
+            'Background sales profile verification failed.',
+            err
+          );
         }
-        } finally {
+      } finally {
         if (
-            mounted &&
-            currentRequest === requestId
+          mounted &&
+          currentRequest === requestId
         ) {
-            setLoading(false);
+          setLoading(false);
         }
-        }
+      }
     }
 
     const { data: { subscription } } =
       supabase.auth.onAuthStateChange(
         (_event, currentSession) => {
           // Run database queries outside the
-          // Supabase auth callback.
+          // Supabase authentication callback.
           setTimeout(() => {
             if (mounted) {
               void resolveSession(currentSession);
@@ -215,26 +281,27 @@ if (currentSession.provider_token) {
     setError(null);
   }
 
-async function signInWithGoogle() {
-  setError(null);
+  async function signInWithGoogle() {
+    setError(null);
 
-  const { error } =
-    await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/sales`,
-        scopes: 'openid email profile',
-        queryParams: {
-          hd: 'btrpolymers.com',
-          prompt: 'select_account',
+    const { error } =
+      await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo:
+            `${window.location.origin}/sales`,
+          scopes: 'openid email profile',
+          queryParams: {
+            hd: 'btrpolymers.com',
+            prompt: 'select_account',
+          },
         },
-      },
-    });
+      });
 
-  if (error) {
-    throw new Error(error.message);
+    if (error) {
+      throw new Error(error.message);
+    }
   }
-}
 
   return (
     <SalesAuthContext.Provider

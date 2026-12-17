@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import SalesModal from '../../../core/components/SalesModal';
 
 import {
   ManagedUser,
@@ -67,36 +67,32 @@ export default function UserForm({
   }
 
   return (
-    <div className="sales-admin-form">
+    <SalesModal title={user ? 'Edit User' : 'Add User'}
+      description={user ? 'Update employee information and access.' : 'Preauthorize an employee to sign in with Google.'}
+      busy={busy} onClose={onClose} onSubmit={submit} footer={<>
 
-      <div className="sales-admin-form-header">
+          <button
+            type="button"
+            className="sales-admin-secondary"
+            disabled={busy}
+            onClick={onClose}
+          >
+            Cancel
+          </button>
 
-        <div>
-          <h2>
-            {user ? 'Edit User' : 'Add User'}
-          </h2>
+          <button
+            type="submit"
+            className="sales-admin-primary"
+            disabled={busy}
+          >
+            {busy
+              ? 'Saving...'
+              : user
+                ? 'Save Changes'
+                : 'Add User'}
+          </button>
 
-          <p>
-            {user
-              ? 'Update employee information and access.'
-              : 'Preauthorize an employee to sign in with Google.'}
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="sales-admin-icon-button"
-          onClick={onClose}
-          disabled={busy}
-          aria-label="Close user form"
-        >
-          <X size={22} />
-        </button>
-
-      </div>
-
-      <form onSubmit={submit}>
-
+</>}>
         <div className="sales-admin-form-grid">
 
           <label>
@@ -190,33 +186,6 @@ export default function UserForm({
           </p>
         )}
 
-        <div className="sales-admin-form-actions">
-
-          <button
-            type="button"
-            className="sales-admin-secondary"
-            disabled={busy}
-            onClick={onClose}
-          >
-            Cancel
-          </button>
-
-          <button
-            type="submit"
-            className="sales-admin-primary"
-            disabled={busy}
-          >
-            {busy
-              ? 'Saving...'
-              : user
-                ? 'Save Changes'
-                : 'Add User'}
-          </button>
-
-        </div>
-
-      </form>
-
-    </div>
+    </SalesModal>
   );
 }

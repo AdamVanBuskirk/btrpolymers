@@ -26,6 +26,17 @@ const router = (0, express_1.Router)();
 router.use(salesAuth_1.requireIdentity, salesAuth_1.requireSalesUser);
 router.use((_req, res, next) => { res.set('Cache-Control', 'private, no-store'); next(); });
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function viewingUrl(row) {
+    return __awaiter(this, void 0, void 0, function* () {
+        var _a, _b;
+        if (row.external_url)
+            return row.external_url;
+        if (!row.storage_path)
+            return null;
+        const signed = yield salesAuth_1.salesDb.storage.from('sales-material-media').createSignedUrl(row.storage_path, 900);
+        return (_b = (_a = signed.data) === null || _a === void 0 ? void 0 : _a.signedUrl) !== null && _b !== void 0 ? _b : null;
+    });
+}
 const prefix = 'sales_material_';
 // Explicit paging avoids PostgREST's default 1000-row truncation.
 function rows(table_1, fields_1) {
@@ -50,7 +61,7 @@ function rows(table_1, fields_1) {
 }
 function fail(res, e) { console.error('Material library:', e); res.status(500).json({ message: 'Unable to load material library.' }); }
 const taxonomyFields = 'id,code,name,description,sort_order';
-const exampleFields = 'id,grade_id,title,description,sort_order,identification_confidence';
+const exampleFields = 'id,grade_id,supplier_id,sales_suppliers(name),title,description,sort_order,identification_confidence';
 const sort = (a, b) => a.sort_order - b.sort_order || String(a.name || a.title || '').localeCompare(String(b.name || b.title || ''));
 function taxonomy() {
     return __awaiter(this, void 0, void 0, function* () {
@@ -83,7 +94,7 @@ function enrichExamples(items) {
             rows('attribute_groups', 'id,name,sort_order', { is_active: true }),
             rows('attribute_values', 'id,attribute_group_id,name,sort_order', { is_active: true }),
             rows('example_attributes', 'example_id,attribute_value_id'),
-            rows('example_media', 'id,example_id,storage_path,caption,sort_order,is_primary', { media_type: 'image' })
+            rows('example_media', 'id,example_id,storage_path,external_url,caption,sort_order,is_primary', { media_type: 'image' })
         ]);
         const groupIds = new Set(groups.map(g => g.id));
         const activeValues = values.filter(v => groupIds.has(v.attribute_group_id));
@@ -111,14 +122,11 @@ function enrichExamples(items) {
                 var _a;
                 const m = photos.get(e.id);
                 let thumbnail_url = null;
-                if (m) {
-                    const { data, error } = yield salesAuth_1.salesDb.storage.from('sales-material-media').createSignedUrl(m.storage_path, 900);
-                    if (error)
-                        console.error('Library thumbnail signing:', error);
-                    thumbnail_url = (_a = data === null || data === void 0 ? void 0 : data.signedUrl) !== null && _a !== void 0 ? _a : null;
-                }
+                if (m)
+                    thumbnail_url = yield viewingUrl(m);
                 const attribute_value_ids = Array.from(selected.get(e.id) || []);
-                return Object.assign(Object.assign({}, e), { thumbnail_url, thumbnail_caption: (m === null || m === void 0 ? void 0 : m.caption) || '', attribute_value_ids, attribute_labels: attribute_value_ids.map(id => { var _a; return ((_a = valueMap.get(id)) === null || _a === void 0 ? void 0 : _a.name) || ''; }) });
+                const { sales_suppliers } = e, safe = __rest(e, ["sales_suppliers"]);
+                return Object.assign(Object.assign({}, safe), { supplier_name: (_a = sales_suppliers === null || sales_suppliers === void 0 ? void 0 : sales_suppliers.name) !== null && _a !== void 0 ? _a : null, thumbnail_url, thumbnail_caption: (m === null || m === void 0 ? void 0 : m.caption) || '', attribute_value_ids, attribute_labels: attribute_value_ids.map(id => { var _a; return ((_a = valueMap.get(id)) === null || _a === void 0 ? void 0 : _a.name) || ''; }) });
             }))));
         }
         const used = new Set(enriched.flatMap(e => e.attribute_value_ids));
@@ -143,7 +151,12 @@ router.get('/families/:id', (req, res) => __awaiter(void 0, void 0, void 0, func
         const family = t.families.find(f => f.id === req.params.id);
         if (!family)
             return res.status(404).json({ message: 'Family not found.' });
-        res.json({ family, grades: t.grades.filter(g => g.family_id === family.id), knowledge: yield knowledge('family_id', family.id) });
+        const grades = t.grades.filter(g => g.family_id === family.id);
+        const [k, published] = yield Promise.all([knowledge('family_id', family.id), rows('examples', 'id,grade_id,supplier_id', { is_active: true, status: 'published' })]);
+        const counts = new Map();
+        for (const e of published)
+            counts.set(e.grade_id, (counts.get(e.grade_id) || 0) + 1);
+        res.json({ family, grades: grades.map(g => (Object.assign(Object.assign({}, g), { example_count: counts.get(g.id) || 0, supplier_count: new Set(published.filter(e => e.grade_id === g.id && e.supplier_id).map(e => e.supplier_id)).size }))), knowledge: k });
     }
     catch (e) {
         fail(res, e);
@@ -165,6 +178,7 @@ router.get('/grades/:id', (req, res) => __awaiter(void 0, void 0, void 0, functi
     }
 }));
 router.get('/examples/:id', (req, res) => __awaiter(void 0, void 0, void 0, function* () {
+    var _a;
     try {
         if (!uuid.test(req.params.id))
             return res.status(400).json({ message: 'Invalid example ID.' });
@@ -177,13 +191,13 @@ router.get('/examples/:id', (req, res) => __awaiter(void 0, void 0, void 0, func
             rows('example_attributes', 'attribute_value_id', { example_id: example.id }),
             rows('attribute_groups', 'id,name,sort_order', { is_active: true }),
             rows('attribute_values', 'id,attribute_group_id,name,sort_order', { is_active: true }),
-            rows('example_media', 'id,storage_path,media_type,mime_type,caption,sort_order,is_primary', { example_id: example.id }), observations('example_id', example.id)
+            rows('example_media', 'id,storage_path,external_url,embed_provider,media_type,mime_type,caption,sort_order,is_primary', { example_id: example.id }), observations('example_id', example.id)
         ]);
         const selected = new Set(links.map(l => l.attribute_value_id));
         const attributes = groups.sort(sort).map(g => (Object.assign(Object.assign({}, g), { values: values.filter(v => v.attribute_group_id === g.id && selected.has(v.id)).sort(sort) }))).filter(g => g.values.length);
-        const signed = yield Promise.all(media.sort(sort).map((m) => __awaiter(void 0, void 0, void 0, function* () { var _a; const { storage_path } = m, metadata = __rest(m, ["storage_path"]); const { data, error } = yield salesAuth_1.salesDb.storage.from('sales-material-media').createSignedUrl(storage_path, 900); if (error)
-            console.error('Library media signing:', error); return Object.assign(Object.assign({}, metadata), { signed_url: (_a = data === null || data === void 0 ? void 0 : data.signedUrl) !== null && _a !== void 0 ? _a : null }); })));
-        res.json({ example, grade, family: t.families.find(f => f.id === grade.family_id), attributes, media: signed, observations: o });
+        const signed = yield Promise.all(media.sort(sort).map((m) => __awaiter(void 0, void 0, void 0, function* () { const { storage_path, external_url } = m, metadata = __rest(m, ["storage_path", "external_url"]); return Object.assign(Object.assign({}, metadata), { signed_url: yield viewingUrl(m) }); })));
+        const { sales_suppliers } = example, safe = __rest(example, ["sales_suppliers"]);
+        res.json({ example: Object.assign(Object.assign({}, safe), { supplier_name: (_a = sales_suppliers === null || sales_suppliers === void 0 ? void 0 : sales_suppliers.name) !== null && _a !== void 0 ? _a : null }), grade, family: t.families.find(f => f.id === grade.family_id), attributes, media: signed, observations: o });
     }
     catch (e) {
         fail(res, e);

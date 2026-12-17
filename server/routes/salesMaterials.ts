@@ -1,4 +1,3 @@
-
 import { Router, Response } from 'express';
 
 import {
@@ -20,7 +19,9 @@ import salesMaterialMediaRouter
 import salesMaterialIdentificationRouter 
   from './salesMaterialIdentification';
 
+import suppliersRouter from './salesSuppliers';
 const router = Router();
+router.use('/suppliers', suppliersRouter);
 
 const familyTable = 'sales_material_families';
 const gradeTable = 'sales_material_grades';

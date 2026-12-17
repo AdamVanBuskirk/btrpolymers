@@ -1,516 +1,161 @@
-
 @import 'partials/colors';
-
-/* ==========================================
-   BTR POLYMERS FOOTER
-   ========================================== */
 
 $footer-text: #cacfd2;
 $footer-muted: #aebbc3;
 $footer-green: #75d83d;
 $footer-border: rgba(255, 255, 255, 0.18);
 
-/* ==========================================
-   SOCIAL ICONS
-   ========================================== */
-
+/* Social icons */
 .fa-brands {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 40px;
     height: 40px;
-
     padding: 0;
     margin: 0 20px 0 0;
-
     box-sizing: border-box;
-
     font-size: 20px;
     line-height: 1;
-
     text-align: center;
     text-decoration: none;
-
     border: 1px solid #7b8a94;
     border-radius: 50%;
-
     background: transparent;
     color: #ffffff;
-
     vertical-align: middle;
-    transition: background 0.2s ease,
-                border-color 0.2s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
 }
-
-/* Center Font Awesome icon glyph */
-
 .fa-brands::before {
     display: block;
     margin: 0;
     padding: 0;
-
     font-size: 20px;
     line-height: 1;
 }
+.fa-linkedin:hover { background: #0077b5; border-color: #0077b5; color: #ffffff; }
+.fa-tiktok:hover, .fa-youtube:hover { background: #bb0000; border-color: #bb0000; }
+.fa-instagram:hover { background: #d62976; border-color: #d62976; }
+.fa-facebook:hover { background: #3b5998; border-color: #3b5998; }
+.fa-reddit:hover { background: #ff5700; border-color: #ff5700; }
 
-/* LinkedIn */
-
-.fa-linkedin:hover {
-    background: #0077b5;
-    border-color: #0077b5;
-    color: #ffffff;
-}
-
-/* Other social icons */
-
-.fa-tiktok:hover,
-.fa-youtube:hover {
-    background: #bb0000;
-    border-color: #bb0000;
-}
-
-.fa-instagram:hover {
-    background: #d62976;
-    border-color: #d62976;
-}
-
-.fa-facebook:hover {
-    background: #3b5998;
-    border-color: #3b5998;
-}
-
-.fa-reddit:hover {
-    background: #ff5700;
-    border-color: #ff5700;
-}
-
-/* ==========================================
-   MAIN FOOTER
-   ========================================== */
-
+/* Main footer */
 .subfooter {
     background-color: $color-blue-primary;
     color: #ffffff;
-
     padding: 65px 0 45px;
-
     font-size: 16px;
     text-align: left;
 }
-
-/* Main four-column container */
-
 .subfooterInner,
 .subfooterInner.btr-footer-layout {
     display: grid;
-
-    grid-template-columns:
-        minmax(250px, 1.5fr)
-        minmax(120px, 0.65fr)
-        minmax(120px, 0.65fr)
-        minmax(360px, 1.7fr);
-
+    grid-template-columns: minmax(240px, 1.5fr) repeat(4, minmax(0, 1fr));
     align-items: start;
-
-    column-gap: 48px;
-
+    column-gap: 28px;
     width: 100%;
     max-width: 1500px;
-
     margin: 0 auto;
     padding: 0 48px;
-
     box-sizing: border-box;
 }
-
-/* Reset old column styling */
-
 .btr-footer-layout > div,
-.footerLeft,
-.footerMiddle,
-.footerRight,
-.footerLocations {
+.footerLeft, .footerMiddle, .footerRight, .footerLocations, .footerTeam {
     width: auto;
     min-width: 0;
     max-width: none;
-
     margin-left: 0;
     margin-right: 0;
-
     flex: none;
     text-align: left;
 }
-
-/* ==========================================
-   COMPANY COLUMN
-   ========================================== */
-
-.footerLeft {
-    padding-right: 15px;
-}
-
-.footerLeft img {
-    display: block;
-
-    width: 150px;
-    max-width: 100%;
-    height: auto;
-}
-
-/* Logo link */
-
-.footerLeft > a:first-child {
-    display: inline-block;
-    padding: 0;
-    margin: 0;
-    line-height: 1;
-}
-
-/* Company description */
-
+.footerLeft { padding-right: 15px; }
+.footerLeft img { display: block; width: 150px; max-width: 100%; height: auto; }
+.footerLeft > a:first-child { display: inline-block; padding: 0; margin: 0; line-height: 1; }
 .btr-footer-description {
     max-width: 380px;
-
-    margin: 0px 0 28px;
-
+    margin: 0 0 28px;
     font-size: 17px;
     font-weight: 550;
     line-height: 1.75;
-
     color: $footer-text;
 }
-
-/* LinkedIn icon specifically */
-
 .footerLeft a.fa-brands {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 40px;
     height: 40px;
-
     padding: 0 !important;
     margin: 0;
-
     line-height: 1;
     color: #ffffff !important;
-
     text-decoration: none !important;
 }
-
-.footerLeft a.fa-brands::before {
-    display: block;
-
-    margin: 0;
-    padding: 0;
-
-    line-height: 1;
-    font-size: 20px;
-}
-
-/* ==========================================
-   COLUMN HEADINGS
-   ========================================== */
-
-.btr-footer-heading {
-    margin: 0 0 28px;
-
-    font-size: 21px;
-    font-weight: 500;
-    line-height: 1.3;
-
-    color: #ffffff;
-}
-
-/* ==========================================
-   NAVIGATION LINKS
-   ========================================== */
-
-.btr-footer-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    gap: 19px;
-}
-
-.footerLink,
-.btr-footer-links .footerLink {
+.footerLeft a.fa-brands::before { display: block; margin: 0; padding: 0; line-height: 1; font-size: 20px; }
+.btr-footer-heading { margin: 0 0 28px; font-size: 21px; font-weight: 500; line-height: 1.3; color: #ffffff; }
+.btr-footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 19px; }
+.footerLink, .btr-footer-links .footerLink {
     display: inline-block;
-
     padding: 0;
-
     font-size: 16px;
     font-weight: 400;
     line-height: 1.6;
-
     color: $footer-text !important;
     text-decoration: none !important;
-
     transition: color 0.2s ease;
 }
-
-.footerLink:hover,
-.btr-footer-links .footerLink:hover {
+.footerLink:hover, .btr-footer-links .footerLink:hover {
     color: $footer-green !important;
-
     text-decoration: underline !important;
     text-underline-offset: 7px;
     text-decoration-thickness: 2px;
 }
-
-/* ==========================================
-   LOCATIONS
-   ========================================== */
-
-/* Two addresses side by side */
-
+/* Locations */
 .footerLocations {
     display: grid;
-
-    grid-template-columns:
-        minmax(0, 1fr)
-        minmax(0, 1fr);
-
-    column-gap: 28px;
-    row-gap: 0;
-
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
     align-content: start;
 }
-
-/* Locations heading spans both columns */
-
-.footerLocations .btr-footer-heading {
-    grid-column: 1 / -1;
-}
-
-/* Individual address */
-
-.btr-location {
-    min-width: 0;
-
-    margin: 0;
-    padding: 0;
-}
-
-/* Green location labels */
-
-.btr-location-title {
-    margin: 0 0 10px;
-
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.4;
-
-    color: $footer-green;
-}
-
-/* Address text */
-
-.btr-location address {
-    margin: 0;
-    padding: 0;
-
-    font-size: 16px;
-    font-weight: 400;
-    font-style: normal;
-    line-height: 1.75;
-
-    color: $footer-text;
-}
-
-/* ==========================================
-   COPYRIGHT FOOTER
-   ========================================== */
-
-footer.btr-footer-bottom {
-    background-color: $color-blue-primary;
-
-    padding: 0 48px 28px;
-    margin: 0;
-
-    text-align: center;
-}
-
-.btr-footer-divider {
-    width: 100%;
-    max-width: 1404px;
-
-    height: 1px;
-
-    margin: 0 auto 22px;
-
-    background: $footer-border;
-}
-
-.btr-footer-bottom .disclaimer {
-    width: 100%;
-    max-width: 1404px;
-
-    margin: 0 auto;
-    padding: 0;
-
-    font-size: 13px;
-    font-weight: 400;
-    line-height: 1.6;
-
-    text-align: center;
-    color: $footer-muted;
-}
-
-/* ==========================================
-   TABLET / SMALL DESKTOP
-   ========================================== */
-
+.footerLocations .btr-footer-heading { grid-column: 1 / -1; margin-bottom: 8px; }
+.btr-location { min-width: 0; margin: 0; padding: 0; }
+.btr-location-title { margin: 0 0 10px; font-size: 16px; font-weight: 600; line-height: 1.4; color: $footer-green; }
+.btr-location address { margin: 0; padding: 0; font-size: 16px; font-weight: 400; font-style: normal; line-height: 1.75; color: $footer-text; }
+/* Copyright */
+footer.btr-footer-bottom { background-color: $color-blue-primary; padding: 0 48px 28px; margin: 0; text-align: center; }
+.btr-footer-divider { width: 100%; max-width: 1404px; height: 1px; margin: 0 auto 22px; background: $footer-border; }
+.btr-footer-bottom .disclaimer { width: 100%; max-width: 1404px; margin: 0 auto; padding: 0; font-size: 13px; font-weight: 400; line-height: 1.6; text-align: center; color: $footer-muted; }
+/* Tablet / small desktop */
 @media only screen and (max-width: 1200px) {
-
-    .subfooterInner,
-    .subfooterInner.btr-footer-layout {
+    .subfooterInner, .subfooterInner.btr-footer-layout {
         padding: 0 36px;
-
-        grid-template-columns:
-            minmax(220px, 1.3fr)
-            minmax(110px, 0.7fr)
-            minmax(110px, 0.7fr);
-
+        grid-template-columns: minmax(220px, 1.3fr) repeat(2, minmax(0, 1fr));
         column-gap: 35px;
         row-gap: 40px;
     }
-
-    /* Locations moves to second row */
-
-    .footerLocations {
-        grid-column: 1 / -1;
-
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
-
-        max-width: 650px;
-    }
-
-    footer.btr-footer-bottom {
-        padding-left: 36px;
-        padding-right: 36px;
-    }
+    .footerLeft { grid-row: span 2; }
+    .footerLocations, .footerMiddle, .footerRight, .footerTeam { grid-column: auto; }
+    footer.btr-footer-bottom { padding-left: 36px; padding-right: 36px; }
 }
-
-/* ==========================================
-   MOBILE
-   ========================================== */
-
+/* Mobile */
 @media only screen and (max-width: 768px) {
-
-    .subfooter {
-        padding: 40px 0 35px;
-    }
-
-    .subfooterInner,
-    .subfooterInner.btr-footer-layout {
-        width: 100%;
-
-        padding: 0 24px;
-
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
-
-        column-gap: 24px;
-        row-gap: 38px;
-    }
-
-    /* Company occupies full width */
-
-    .footerLeft {
-        grid-column: 1 / -1;
-        padding-right: 0;
-    }
-
-    .btr-footer-description {
-        max-width: 480px;
-        margin: 20px 0 22px;
-    }
-
-    /* Navigation columns */
-
-    .footerMiddle,
-    .footerRight {
-        grid-column: auto;
-    }
-
-    /* Locations occupies full width */
-
-    .footerLocations {
-        grid-column: 1 / -1;
-
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 1fr);
-
-        column-gap: 20px;
-        row-gap: 0;
-
-        max-width: none;
-    }
-
-    .btr-footer-heading {
-        font-size: 19px;
-        margin-bottom: 22px;
-    }
-
-    .btr-footer-links {
-        gap: 15px;
-    }
-
-    .btr-location-title {
-        font-size: 15px;
-    }
-
-    .btr-location address {
-        font-size: 15px;
-    }
-
-    footer.btr-footer-bottom {
-        padding: 0 24px 25px;
-    }
-
-    .btr-footer-bottom .disclaimer {
-        font-size: 12px;
-    }
+    .subfooter { padding: 40px 0 35px; }
+    .subfooterInner, .subfooterInner.btr-footer-layout { width: 100%; padding: 0 24px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 24px; row-gap: 38px; }
+    .footerLeft { grid-column: 1 / -1; grid-row: auto; padding-right: 0; }
+    .btr-footer-description { max-width: 480px; margin: 20px 0 22px; }
+    .footerMiddle, .footerRight { grid-column: auto; }
+    .footerLocations, .footerTeam { grid-column: auto; max-width: none; }
+    .btr-footer-heading { font-size: 19px; margin-bottom: 22px; }
+    .btr-footer-links { gap: 15px; }
+    .btr-location-title, .btr-location address { font-size: 15px; overflow-wrap: anywhere; }
+    footer.btr-footer-bottom { padding: 0 24px 25px; }
+    .btr-footer-bottom .disclaimer { font-size: 12px; }
 }
-
-/* ==========================================
-   SMALL MOBILE
-   ========================================== */
-
 @media only screen and (max-width: 420px) {
-
-    .subfooterInner,
-    .subfooterInner.btr-footer-layout {
-        padding: 0 20px;
-        column-gap: 18px;
-    }
-
-    /* Stack addresses on narrow screens */
-
-    .footerLocations {
-        grid-template-columns: 1fr;
-        row-gap: 20px;
-    }
-
-    .footerLocations .btr-footer-heading {
-        margin-bottom: 0;
-    }
-
-    .btr-location-title {
-        margin-bottom: 5px;
-    }
-
-    footer.btr-footer-bottom {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
+    .subfooterInner, .subfooterInner.btr-footer-layout { padding: 0 20px; column-gap: 18px; }
+    .footerLocations { grid-template-columns: 1fr; row-gap: 20px; }
+    .footerLocations .btr-footer-heading { margin-bottom: 0; }
+    .btr-location-title { margin-bottom: 5px; }
+    footer.btr-footer-bottom { padding-left: 20px; padding-right: 20px; }
 }

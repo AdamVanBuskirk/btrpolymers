@@ -753,16 +753,6 @@ code {
 /* old pallet */
 /*$color-orange: #ffab4b;*/
 /*$color-dark-orange:#BA4A00;*/
-#login {
-  /*
-  #googleLoginDiv {
-      #container {
-          width: 100% !important;
-          margin: 0px auto;
-          padding:0px;
-      }
-  }*/
-}
 #login .social-block {
   vertical-align: top;
   width: 95%;
@@ -783,7 +773,6 @@ code {
 #login button {
   background-color: #5da03a;
   font-size: 20px;
-  /*padding: 20px 38px;*/
   padding: 10px 19px;
   color: #fff;
   border-radius: 25px;
@@ -797,6 +786,189 @@ code {
 #login .azureButton {
   width: 250px;
   margin: 0px auto;
+}
+
+/* Blog administration login — scoped to this screen. */
+.btr-blog-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  background: #fff;
+  color: #101828;
+  text-align: left;
+}
+.btr-blog-login *, .btr-blog-login *::before, .btr-blog-login *::after {
+  box-sizing: border-box;
+}
+.btr-blog-login .blog-login-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: clamp(32px, 5vw, 80px);
+  background: #091c29;
+  color: #fff;
+}
+.btr-blog-login .blog-login-logo {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+}
+.btr-blog-login .blog-login-eyebrow, .btr-blog-login .blog-login-footer {
+  color: #b6c5cf;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+}
+.btr-blog-login .blog-login-eyebrow {
+  margin-top: 20px;
+}
+.btr-blog-login .blog-login-message {
+  max-width: 560px;
+}
+.btr-blog-login .blog-login-message h1 {
+  color: #fff;
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  margin: 0 0 24px;
+}
+.btr-blog-login .blog-login-message h2 {
+  color: #79d447;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.btr-blog-login .blog-login-message p {
+  color: #c6d0d8;
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0;
+}
+.btr-blog-login .blog-login-green-line {
+  width: 64px;
+  height: 4px;
+  background: #79d447;
+  margin: 36px 0 24px;
+}
+.btr-blog-login .blog-login-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+.btr-blog-login .blog-login-form {
+  width: 100%;
+  max-width: 420px;
+}
+.btr-blog-login .blog-login-form h2 {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #091c29;
+  margin: 0 0 10px;
+}
+.btr-blog-login .blog-login-form form {
+  display: flex;
+  flex-direction: column;
+  margin: 28px 0 0;
+}
+.btr-blog-login .blog-login-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #101828;
+}
+.btr-blog-login .blog-login-form input {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 46px;
+  margin: 0 0 20px;
+  padding: 10px 13px;
+  border: 1px solid #d8e0e8;
+  border-radius: 5px;
+  background: #fff;
+  color: #101828;
+  font: inherit;
+}
+.btr-blog-login .blog-login-form input:focus {
+  outline: 2px solid #79d447;
+  outline-offset: 1px;
+}
+.btr-blog-login .blog-login-form button {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #79d447;
+  border-radius: 5px;
+  padding: 12px 18px;
+  background: #79d447;
+  color: #091c29;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btr-blog-login .blog-login-form button:hover:not(:disabled) {
+  background: #68c438;
+  border-color: #68c438;
+}
+.btr-blog-login .blog-login-form button:focus-visible {
+  outline: 2px solid #347c20;
+  outline-offset: 3px;
+}
+.btr-blog-login .blog-login-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.btr-blog-login .blog-login-muted {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+.btr-blog-login .blog-login-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 5px;
+  padding: 12px;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+.btr-blog-login .blog-login-notice {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #d8e0e8;
+  color: #64748b;
+  font-size: 13px;
+}
+@media (max-width: 768px) {
+  .btr-blog-login {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .btr-blog-login .blog-login-brand {
+    padding: 28px 24px;
+    gap: 0;
+  }
+  .btr-blog-login .blog-login-logo {
+    width: 140px;
+  }
+  .btr-blog-login .blog-login-eyebrow {
+    margin-top: 12px;
+  }
+  .btr-blog-login .blog-login-message, .btr-blog-login .blog-login-footer {
+    display: none;
+  }
+  .btr-blog-login .blog-login-content {
+    padding: 40px 24px;
+    align-items: flex-start;
+  }
 }
 
 /* new pallet */
@@ -877,12 +1049,7 @@ code {
 /* old pallet */
 /*$color-orange: #ffab4b;*/
 /*$color-dark-orange:#BA4A00;*/
-/* ==========================================
-   BTR POLYMERS FOOTER
-   ========================================== */
-/* ==========================================
-   SOCIAL ICONS
-   ========================================== */
+/* Social icons */
 .fa-brands {
   display: inline-flex;
   align-items: center;
@@ -904,7 +1071,6 @@ code {
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-/* Center Font Awesome icon glyph */
 .fa-brands::before {
   display: block;
   margin: 0;
@@ -913,16 +1079,13 @@ code {
   line-height: 1;
 }
 
-/* LinkedIn */
 .fa-linkedin:hover {
   background: #0077b5;
   border-color: #0077b5;
   color: #ffffff;
 }
 
-/* Other social icons */
-.fa-tiktok:hover,
-.fa-youtube:hover {
+.fa-tiktok:hover, .fa-youtube:hover {
   background: #bb0000;
   border-color: #bb0000;
 }
@@ -942,9 +1105,7 @@ code {
   border-color: #ff5700;
 }
 
-/* ==========================================
-   MAIN FOOTER
-   ========================================== */
+/* Main footer */
 .subfooter {
   background-color: #051a26;
   color: #ffffff;
@@ -953,13 +1114,12 @@ code {
   text-align: left;
 }
 
-/* Main four-column container */
 .subfooterInner,
 .subfooterInner.btr-footer-layout {
   display: grid;
-  grid-template-columns: minmax(250px, 1.5fr) minmax(120px, 0.65fr) minmax(120px, 0.65fr) minmax(360px, 1.7fr);
+  grid-template-columns: minmax(240px, 1.5fr) repeat(4, minmax(0, 1fr));
   align-items: start;
-  column-gap: 48px;
+  column-gap: 28px;
   width: 100%;
   max-width: 1500px;
   margin: 0 auto;
@@ -967,12 +1127,8 @@ code {
   box-sizing: border-box;
 }
 
-/* Reset old column styling */
 .btr-footer-layout > div,
-.footerLeft,
-.footerMiddle,
-.footerRight,
-.footerLocations {
+.footerLeft, .footerMiddle, .footerRight, .footerLocations, .footerTeam {
   width: auto;
   min-width: 0;
   max-width: none;
@@ -982,9 +1138,6 @@ code {
   text-align: left;
 }
 
-/* ==========================================
-   COMPANY COLUMN
-   ========================================== */
 .footerLeft {
   padding-right: 15px;
 }
@@ -996,7 +1149,6 @@ code {
   height: auto;
 }
 
-/* Logo link */
 .footerLeft > a:first-child {
   display: inline-block;
   padding: 0;
@@ -1004,17 +1156,15 @@ code {
   line-height: 1;
 }
 
-/* Company description */
 .btr-footer-description {
   max-width: 380px;
-  margin: 0px 0 28px;
+  margin: 0 0 28px;
   font-size: 17px;
   font-weight: 550;
   line-height: 1.75;
   color: #cacfd2;
 }
 
-/* LinkedIn icon specifically */
 .footerLeft a.fa-brands {
   display: inline-flex;
   align-items: center;
@@ -1036,9 +1186,6 @@ code {
   font-size: 20px;
 }
 
-/* ==========================================
-   COLUMN HEADINGS
-   ========================================== */
 .btr-footer-heading {
   margin: 0 0 28px;
   font-size: 21px;
@@ -1047,9 +1194,6 @@ code {
   color: #ffffff;
 }
 
-/* ==========================================
-   NAVIGATION LINKS
-   ========================================== */
 .btr-footer-links {
   display: flex;
   flex-direction: column;
@@ -1057,8 +1201,7 @@ code {
   gap: 19px;
 }
 
-.footerLink,
-.btr-footer-links .footerLink {
+.footerLink, .btr-footer-links .footerLink {
   display: inline-block;
   padding: 0;
   font-size: 16px;
@@ -1069,39 +1212,32 @@ code {
   transition: color 0.2s ease;
 }
 
-.footerLink:hover,
-.btr-footer-links .footerLink:hover {
+.footerLink:hover, .btr-footer-links .footerLink:hover {
   color: #75d83d !important;
   text-decoration: underline !important;
   text-underline-offset: 7px;
   text-decoration-thickness: 2px;
 }
 
-/* ==========================================
-   LOCATIONS
-   ========================================== */
-/* Two addresses side by side */
+/* Locations */
 .footerLocations {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 28px;
-  row-gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 20px;
   align-content: start;
 }
 
-/* Locations heading spans both columns */
 .footerLocations .btr-footer-heading {
   grid-column: 1/-1;
+  margin-bottom: 8px;
 }
 
-/* Individual address */
 .btr-location {
   min-width: 0;
   margin: 0;
   padding: 0;
 }
 
-/* Green location labels */
 .btr-location-title {
   margin: 0 0 10px;
   font-size: 16px;
@@ -1110,7 +1246,6 @@ code {
   color: #75d83d;
 }
 
-/* Address text */
 .btr-location address {
   margin: 0;
   padding: 0;
@@ -1121,9 +1256,7 @@ code {
   color: #cacfd2;
 }
 
-/* ==========================================
-   COPYRIGHT FOOTER
-   ========================================== */
+/* Copyright */
 footer.btr-footer-bottom {
   background-color: #051a26;
   padding: 0 48px 28px;
@@ -1151,63 +1284,51 @@ footer.btr-footer-bottom {
   color: #aebbc3;
 }
 
-/* ==========================================
-   TABLET / SMALL DESKTOP
-   ========================================== */
+/* Tablet / small desktop */
 @media only screen and (max-width: 1200px) {
-  .subfooterInner,
-  .subfooterInner.btr-footer-layout {
+  .subfooterInner, .subfooterInner.btr-footer-layout {
     padding: 0 36px;
-    grid-template-columns: minmax(220px, 1.3fr) minmax(110px, 0.7fr) minmax(110px, 0.7fr);
+    grid-template-columns: minmax(220px, 1.3fr) repeat(2, minmax(0, 1fr));
     column-gap: 35px;
     row-gap: 40px;
   }
-  /* Locations moves to second row */
-  .footerLocations {
-    grid-column: 1/-1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    max-width: 650px;
+  .footerLeft {
+    grid-row: span 2;
+  }
+  .footerLocations, .footerMiddle, .footerRight, .footerTeam {
+    grid-column: auto;
   }
   footer.btr-footer-bottom {
     padding-left: 36px;
     padding-right: 36px;
   }
 }
-/* ==========================================
-   MOBILE
-   ========================================== */
+/* Mobile */
 @media only screen and (max-width: 768px) {
   .subfooter {
     padding: 40px 0 35px;
   }
-  .subfooterInner,
-  .subfooterInner.btr-footer-layout {
+  .subfooterInner, .subfooterInner.btr-footer-layout {
     width: 100%;
     padding: 0 24px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 24px;
     row-gap: 38px;
   }
-  /* Company occupies full width */
   .footerLeft {
     grid-column: 1/-1;
+    grid-row: auto;
     padding-right: 0;
   }
   .btr-footer-description {
     max-width: 480px;
     margin: 20px 0 22px;
   }
-  /* Navigation columns */
-  .footerMiddle,
-  .footerRight {
+  .footerMiddle, .footerRight {
     grid-column: auto;
   }
-  /* Locations occupies full width */
-  .footerLocations {
-    grid-column: 1/-1;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 20px;
-    row-gap: 0;
+  .footerLocations, .footerTeam {
+    grid-column: auto;
     max-width: none;
   }
   .btr-footer-heading {
@@ -1217,11 +1338,9 @@ footer.btr-footer-bottom {
   .btr-footer-links {
     gap: 15px;
   }
-  .btr-location-title {
+  .btr-location-title, .btr-location address {
     font-size: 15px;
-  }
-  .btr-location address {
-    font-size: 15px;
+    overflow-wrap: anywhere;
   }
   footer.btr-footer-bottom {
     padding: 0 24px 25px;
@@ -1230,16 +1349,11 @@ footer.btr-footer-bottom {
     font-size: 12px;
   }
 }
-/* ==========================================
-   SMALL MOBILE
-   ========================================== */
 @media only screen and (max-width: 420px) {
-  .subfooterInner,
-  .subfooterInner.btr-footer-layout {
+  .subfooterInner, .subfooterInner.btr-footer-layout {
     padding: 0 20px;
     column-gap: 18px;
   }
-  /* Stack addresses on narrow screens */
   .footerLocations {
     grid-template-columns: 1fr;
     row-gap: 20px;
