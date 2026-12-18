@@ -1,0 +1,18 @@
+ .btr-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 120px;
+  padding: 16px;
+  img { display: block; width: 88px; height: 88px; object-fit: contain; }
+  .btr-loader-still { display: none; }
+  &--page { min-height: max(180px, calc(100vh - var(--sales-header-height, 76px) - 70px)); }
+  &--screen { min-height: 100vh; }
+  &--panel { min-height: 100px; img { width: 56px; height: 56px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .btr-loader-motion { display: none; }
+    .btr-loader-still { display: block; }
+  }
+}

@@ -69,7 +69,7 @@ const quickTools = [
     to: '/sales/materials',
   },
   {
-    title: 'Selling Stream Matrix',
+    title: 'Selling Pathways',
     icon: Grid,
     to: '/sales/selling-streams',
   },

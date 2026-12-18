@@ -1,3 +1,4 @@
+import SalesLoader from '../components/SalesLoader';
 import React from 'react';
 import {
   Navigate,
@@ -24,10 +25,7 @@ export default function SalesProtectedRoute({
 
   if (loading) {
     return (
-      <div className="sales-loading">
-        <div className="sales-spinner" />
-        <p>Loading BTR Sales Platform...</p>
-      </div>
+      <SalesLoader mode="screen" />
     );
   }
 

@@ -26,3 +26,30 @@
  .pl-calc-results dt {font-weight:500;}
  .pl-calc-results dd {margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
 }
+
+// Explicit grid gap prevents adjacent panel margins from collapsing or being reset.
+.btr-sales .material-library.pricing-library .pl-filter-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin: 0 0 24px;
+  > .ml-filters, > .pl-attributes {
+    margin: 0;
+    padding: 20px;
+    min-width: 0;
+  }
+  > .ml-filters { gap: 16px; }
+  > .pl-attributes > summary { line-height: 1.5; }
+  > .pl-attributes > .ml-filters {
+    margin: 18px 0 0;
+    padding: 18px;
+    gap: 18px 16px;
+    background: #f8fafb;
+  }
+  .ml-filters label { gap: 8px; }
+  @media (max-width: 600px) {
+    gap: 16px;
+    > .ml-filters, > .pl-attributes { padding: 14px; }
+    > .pl-attributes > .ml-filters { padding: 12px; gap: 14px; }
+  }
+}

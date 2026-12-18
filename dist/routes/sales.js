@@ -46,6 +46,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
+const salesManufacturing_1 = __importStar(require("./salesManufacturing"));
 const salesPricing_1 = __importStar(require("./salesPricing"));
 const salesMaterials_1 = __importDefault(require("./salesMaterials"));
 const salesMaterialLibrary_1 = __importDefault(require("./salesMaterialLibrary"));
@@ -220,11 +221,13 @@ router.post('/me/avatar', salesAuth_1.requireIdentity, salesAuth_1.requireSalesU
 // Employee-facing Material Library (authenticated active sales users).
 router.use('/materials', salesMaterialLibrary_1.default);
 router.use('/pricing', salesPricing_1.default);
+router.use('/manufacturing', salesManufacturing_1.default);
 // Everything below requires an active administrator.
 router.use('/admin', salesAuth_1.requireIdentity, salesAuth_1.requireSalesUser, salesAuth_1.requireSalesAdmin);
 // Material Administration (inherits administrator middleware above).
 router.use('/admin/materials', salesMaterials_1.default);
 router.use('/admin/pricing', salesPricing_1.adminPricingRouter);
+router.use('/admin/manufacturing', salesManufacturing_1.adminManufacturingRouter);
 // List registered and pending users.
 router.get('/admin/users', (_req, res) => __awaiter(void 0, void 0, void 0, function* () {
     try {

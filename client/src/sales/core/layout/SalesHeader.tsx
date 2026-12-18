@@ -1,3 +1,4 @@
+import SalesSearch from './SalesSearch';
 import React, {
   useEffect,
   useRef,
@@ -102,6 +103,7 @@ export default function SalesHeader({
       </div>
 
       <div className="sales-header-right">
+        <SalesSearch />
 
         <div
           className="sales-profile-wrapper"

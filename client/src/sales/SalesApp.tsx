@@ -39,6 +39,10 @@ import MaterialLibrary
 
 import SupplierManagement from './modules/admin/suppliers/SupplierManagement';
 import PricingLibrary from "./modules/pricing/PricingLibrary";
+import ManufacturingLibrary from "./modules/manufacturing/ManufacturingLibrary";
+import ManufacturingManagement from "./modules/admin/manufacturing/ManufacturingManagement";
+import SellingStreamLibrary from "./modules/selling-streams/SellingStreamLibrary";
+import SellingStreamManagement from "./modules/admin/selling-streams/SellingStreamManagement";
 import PricingManagement from "./modules/admin/pricing/PricingManagement";
 import './core/styles/sales.scss';
 import './core/styles/sales-layout.scss';
@@ -68,12 +72,6 @@ const futureModules = [
     title: 'Training Catalog',
     description:
       'Develop your knowledge and sales skills.',
-  },
-  {
-    path: 'selling-streams',
-    title: 'Selling Stream Matrix',
-    description:
-      'Match qualified materials with customer requirements.',
   },
   {
     path: 'mock-calls',
@@ -131,6 +129,8 @@ export default function SalesApp() {
 
               <Route path="materials/*" element={<MaterialLibrary />} />
               <Route path="pricing" element={<PricingLibrary />} />
+              <Route path="selling-streams/*" element={<SellingStreamLibrary />} />
+              <Route path="manufacturing/*" element={<ManufacturingLibrary />} />
 
               {futureModules.map(module => (
                 <Route
@@ -166,6 +166,8 @@ export default function SalesApp() {
 
     <Route path="suppliers" element={<SupplierManagement />} />
     <Route path="pricing" element={<PricingManagement />} />
+    <Route path="manufacturing" element={<ManufacturingManagement />} />
+    <Route path="selling-streams" element={<SellingStreamManagement />} />
     <Route
       path="training"
       element={

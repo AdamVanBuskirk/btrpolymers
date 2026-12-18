@@ -1,3 +1,4 @@
+import {LayoutBreadcrumbs} from './SalesBreadcrumbs';
 import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 
@@ -31,6 +32,7 @@ export default function SalesLayout() {
         />
 
         <main className="sales-page-content">
+          <LayoutBreadcrumbs />
           <Outlet />
         </main>
 

@@ -4,6 +4,7 @@ import {
   Target,
   Handshake,
   Layers,
+  Factory,
   GraduationCap,
   Calculator,
   Grid,
@@ -53,6 +54,14 @@ export const salesNavigation = [
     adminOnly: false,
   },
   {
+    label: 'Manufacturing',
+    path: '/sales/manufacturing',
+    icon: Factory,
+    group: 'knowledge',
+    end: false,
+    adminOnly: false,
+  },
+  {
     label: 'Training Catalog',
     path: '/sales/training',
     icon: GraduationCap,
@@ -69,7 +78,7 @@ export const salesNavigation = [
     adminOnly: false,
   },
   {
-    label: 'Selling Stream Matrix',
+    label: 'Selling Pathways',
     path: '/sales/selling-streams',
     icon: Grid,
     group: 'knowledge',

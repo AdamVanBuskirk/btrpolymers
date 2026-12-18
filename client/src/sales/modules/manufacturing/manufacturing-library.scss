@@ -1,0 +1,38 @@
+.manufacturing-library {
+ .mf-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0;}
+ .mf-card {display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0;}
+ .mf-card h2,.mf-section h2,.mf-section h3 {margin:0 0 8px;}
+ .mf-card h2 a {color:inherit;text-decoration:none;}
+ .mf-card h2 a:hover {text-decoration:underline;}
+ .mf-card p,.mf-section p {white-space:pre-line;line-height:1.6;overflow-wrap:anywhere;}
+ .mf-card .ml-link {margin-top:auto;}
+ .mf-muted {color:#667085;font-size:.88rem;}
+ .mf-filters {display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0;}
+ .mf-filters label {display:flex;flex-direction:column;gap:6px;flex:1 1 220px;font-weight:600;}
+ .mf-filters input,.mf-filters select,.mf-filters button,.mf-question-filter button {font:inherit;padding:9px 12px;border:1px solid #d0d5dd;border-radius:6px;background:white;color:#243447;min-width:0;}
+ .mf-filters button,.mf-question-filter button {cursor:pointer;}
+ .mf-question-filter button[aria-pressed=true] {background:#397900;color:white;border-color:#397900;}
+ .mf-question-filter,.mf-jump {display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;}
+ .mf-jump a {color:#397900;text-decoration:underline;}
+ .mf-section {margin:12px 0;}
+ .mf-grid .mf-section {margin:0;}
+ .mf-grade-links {display:flex;flex-wrap:wrap;gap:12px 20px;}
+ .mf-grade-links p {font-size:.85rem;margin:4px 0;}
+ .mf-media {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;}
+ .mf-media figure {margin:0;}
+ .mf-media img {width:100%;max-height:300px;object-fit:contain;}
+ .mf-media figcaption {font-size:.85rem;color:#667085;}
+ dt {font-weight:600;} dd {margin:4px 0 14px;}
+ [id^=mf-] {scroll-margin-top:90px;}
+}
+
+.manufacturing-library .mf-thumbnail {width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;}
+
+.manufacturing-library {
+ .mf-commercial-links {border-top:1px solid #e4e7ec;margin-top:16px;padding-top:12px;}
+ .mf-commercial-links h4 {margin:12px 0 8px;}
+ .mf-pathway {border-bottom:1px solid #e4e7ec;padding:12px 0;}
+ .mf-pathway p {margin:4px 0;}
+ .mf-commercial-links .ml-link {white-space:normal;overflow-wrap:anywhere;}
+ .mf-commercial-links > div:not(.mf-pathway) {margin:8px 0;}
+}

@@ -1,0 +1,610 @@
+[
+  {
+    "file": "INJECTION-machine.jpg",
+    "process": "INJECTION",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Injection molding press",
+    "sort_order": 10
+  },
+  {
+    "file": "INJECTION-mold.jpg",
+    "process": "INJECTION",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Steel mold and clamp assembly",
+    "sort_order": 20
+  },
+  {
+    "file": "INJECTION-products.jpg",
+    "process": "INJECTION",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Molded caps and housings",
+    "sort_order": 30
+  },
+  {
+    "file": "INJECTION-runners.jpg",
+    "process": "INJECTION",
+    "stream": "RUNNERS",
+    "subject": "scrap",
+    "caption": "Cold runners and sprues in a lined box",
+    "sort_order": 40
+  },
+  {
+    "file": "INJECTION-rejects.jpg",
+    "process": "INJECTION",
+    "stream": "REJECTS",
+    "subject": "scrap",
+    "caption": "Rejected molded housings",
+    "sort_order": 50
+  },
+  {
+    "file": "INJECTION-purges.jpg",
+    "process": "INJECTION",
+    "stream": "PURGES",
+    "subject": "scrap",
+    "caption": "Solidified barrel purge lumps",
+    "sort_order": 60
+  },
+  {
+    "file": "INJECTION-regrind.jpg",
+    "process": "INJECTION",
+    "stream": "REGRIND",
+    "subject": "scrap",
+    "caption": "Mixed-color plastic regrind in a lined box",
+    "sort_order": 70
+  },
+  {
+    "file": "BLOWN_FILM-line.jpg",
+    "process": "BLOWN_FILM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Complete blown film extrusion line",
+    "sort_order": 10
+  },
+  {
+    "file": "BLOWN_FILM-bubble.jpg",
+    "process": "BLOWN_FILM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Inflated film bubble and air ring",
+    "sort_order": 20
+  },
+  {
+    "file": "BLOWN_FILM-products.jpg",
+    "process": "BLOWN_FILM",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished film rolls on pallets",
+    "sort_order": 30
+  },
+  {
+    "file": "BLOWN_FILM-startup.jpg",
+    "process": "BLOWN_FILM",
+    "stream": "STARTUP",
+    "subject": "scrap",
+    "caption": "Loose startup film collected in a tote",
+    "sort_order": 40
+  },
+  {
+    "file": "BLOWN_FILM-rolls.jpg",
+    "process": "BLOWN_FILM",
+    "stream": "ROLLS",
+    "subject": "scrap",
+    "caption": "Unevenly wound off-spec film rolls",
+    "sort_order": 50
+  },
+  {
+    "file": "BLOWN_FILM-trim.jpg",
+    "process": "BLOWN_FILM",
+    "stream": "TRIM",
+    "subject": "scrap",
+    "caption": "Film edge trim collected in a tote",
+    "sort_order": 60
+  },
+  {
+    "file": "BLOWN_FILM-purge.jpg",
+    "process": "BLOWN_FILM",
+    "stream": "PURGE",
+    "subject": "scrap",
+    "caption": "Representative solidified extruder purge lumps",
+    "sort_order": 70
+  },
+  {
+    "file": "CAST_FILM-line.jpg",
+    "process": "CAST_FILM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Cast film extrusion line",
+    "sort_order": 10
+  },
+  {
+    "file": "CAST_FILM-die.jpg",
+    "process": "CAST_FILM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Flat die and chill roll",
+    "sort_order": 20
+  },
+  {
+    "file": "CAST_FILM-products.jpg",
+    "process": "CAST_FILM",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished stretch film rolls",
+    "sort_order": 30
+  },
+  {
+    "file": "CAST_FILM-trim.jpg",
+    "process": "CAST_FILM",
+    "stream": "TRIM",
+    "subject": "scrap",
+    "caption": "Continuous narrow film edge trim",
+    "sort_order": 40
+  },
+  {
+    "file": "CAST_FILM-rolls.jpg",
+    "process": "CAST_FILM",
+    "stream": "ROLLS",
+    "subject": "scrap",
+    "caption": "Rejected film rolls with winding defects",
+    "sort_order": 50
+  },
+  {
+    "file": "CAST_FILM-startup.jpg",
+    "process": "CAST_FILM",
+    "stream": "STARTUP",
+    "subject": "scrap",
+    "caption": "Loose startup film web",
+    "sort_order": 60
+  },
+  {
+    "file": "CAST_FILM-purge.jpg",
+    "process": "CAST_FILM",
+    "stream": "PURGE",
+    "subject": "scrap",
+    "caption": "Solidified extruder purge waste",
+    "sort_order": 70
+  },
+  {
+    "file": "SHEET-line.jpg",
+    "process": "SHEET",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Complete sheet extrusion line",
+    "sort_order": 10
+  },
+  {
+    "file": "SHEET-rollers.jpg",
+    "process": "SHEET",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Sheet extrusion cooling roll stack",
+    "sort_order": 20
+  },
+  {
+    "file": "SHEET-products.jpg",
+    "process": "SHEET",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished rigid plastic sheets stacked on pallets",
+    "sort_order": 30
+  },
+  {
+    "file": "SHEET-trim.jpg",
+    "process": "SHEET",
+    "stream": "TRIM",
+    "subject": "scrap",
+    "caption": "Rigid sheet edge trim in a Gaylord",
+    "sort_order": 40
+  },
+  {
+    "file": "SHEET-rejects.jpg",
+    "process": "SHEET",
+    "stream": "REJECTS",
+    "subject": "scrap",
+    "caption": "Warped and surface-defective rejected sheets",
+    "sort_order": 50
+  },
+  {
+    "file": "SHEET-regrind.jpg",
+    "process": "SHEET",
+    "stream": "REGRIND",
+    "subject": "scrap",
+    "caption": "Granulated sheet scrap in a Gaylord",
+    "sort_order": 60
+  },
+  {
+    "file": "THERMOFORM-line.jpg",
+    "process": "THERMOFORM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Complete roll-fed thermoforming line",
+    "sort_order": 10
+  },
+  {
+    "file": "THERMOFORM-forming.jpg",
+    "process": "THERMOFORM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Heated sheet and thermoforming mold station",
+    "sort_order": 20
+  },
+  {
+    "file": "THERMOFORM-products.jpg",
+    "process": "THERMOFORM",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished thermoformed trays and clamshells on pallets",
+    "sort_order": 30
+  },
+  {
+    "file": "THERMOFORM-skeleton.jpg",
+    "process": "THERMOFORM",
+    "stream": "SKELETON",
+    "subject": "scrap",
+    "caption": "Trim skeletons remaining after formed parts are cut out",
+    "sort_order": 40
+  },
+  {
+    "file": "THERMOFORM-rejects.jpg",
+    "process": "THERMOFORM",
+    "stream": "REJECTS",
+    "subject": "scrap",
+    "caption": "Rejected thermoformed trays in a Gaylord",
+    "sort_order": 50
+  },
+  {
+    "file": "THERMOFORM-regrind.jpg",
+    "process": "THERMOFORM",
+    "stream": "REGRIND",
+    "subject": "scrap",
+    "caption": "Granulated thermoforming scrap in a Gaylord",
+    "sort_order": 60
+  },
+  {
+    "file": "EXTRUSION_BLOW-line.jpg",
+    "process": "EXTRUSION_BLOW",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Complete extrusion blow molding machine",
+    "sort_order": 10
+  },
+  {
+    "file": "EXTRUSION_BLOW-parison.jpg",
+    "process": "EXTRUSION_BLOW",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Extruded parison suspended between open blow mold halves",
+    "sort_order": 20
+  },
+  {
+    "file": "EXTRUSION_BLOW-products.jpg",
+    "process": "EXTRUSION_BLOW",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished blow molded bottles and handled jugs",
+    "sort_order": 30
+  },
+  {
+    "file": "EXTRUSION_BLOW-flash.jpg",
+    "process": "EXTRUSION_BLOW",
+    "stream": "FLASH",
+    "subject": "scrap",
+    "caption": "Neck and pinch-off flash collected in a Gaylord",
+    "sort_order": 40
+  },
+  {
+    "file": "EXTRUSION_BLOW-rejects.jpg",
+    "process": "EXTRUSION_BLOW",
+    "stream": "REJECTS",
+    "subject": "scrap",
+    "caption": "Rejected blow molded containers in a Gaylord",
+    "sort_order": 50
+  },
+  {
+    "file": "EXTRUSION_BLOW-regrind.jpg",
+    "process": "EXTRUSION_BLOW",
+    "stream": "REGRIND",
+    "subject": "scrap",
+    "caption": "Granulated blow molding scrap in a Gaylord",
+    "sort_order": 60
+  },
+  {
+    "file": "INJECTION_BLOW-machine.jpg",
+    "process": "INJECTION_BLOW",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Complete injection blow molding machine",
+    "sort_order": 10
+  },
+  {
+    "file": "INJECTION_BLOW-mold.jpg",
+    "process": "INJECTION_BLOW",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Core rods and blow mold cavities",
+    "sort_order": 20
+  },
+  {
+    "file": "INJECTION_BLOW-products.jpg",
+    "process": "INJECTION_BLOW",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished small precision-neck bottles",
+    "sort_order": 30
+  },
+  {
+    "file": "INJECTION_BLOW-preforms.jpg",
+    "process": "INJECTION_BLOW",
+    "stream": "PREFORMS",
+    "subject": "scrap",
+    "caption": "Rejected threaded preforms in a box",
+    "sort_order": 40
+  },
+  {
+    "file": "INJECTION_BLOW-bottles.jpg",
+    "process": "INJECTION_BLOW",
+    "stream": "BOTTLES",
+    "subject": "scrap",
+    "caption": "Rejected and deformed unused bottles",
+    "sort_order": 50
+  },
+  {
+    "file": "INJECTION_BLOW-purge.jpg",
+    "process": "INJECTION_BLOW",
+    "stream": "PURGE",
+    "subject": "scrap",
+    "caption": "Solidified startup purge lumps",
+    "sort_order": 60
+  },
+  {
+    "file": "STRETCH_BLOW-machine.jpg",
+    "process": "STRETCH_BLOW",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "PET stretch blow molding machine and preform reheating oven",
+    "sort_order": 10
+  },
+  {
+    "file": "STRETCH_BLOW-mold.jpg",
+    "process": "STRETCH_BLOW",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Open bottle mold and preform at the stretch blow station",
+    "sort_order": 20
+  },
+  {
+    "file": "STRETCH_BLOW-products.jpg",
+    "process": "STRETCH_BLOW",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished clear PET beverage bottles on a conveyor",
+    "sort_order": 30
+  },
+  {
+    "file": "STRETCH_BLOW-preforms.jpg",
+    "process": "STRETCH_BLOW",
+    "stream": "PREFORMS",
+    "subject": "scrap",
+    "caption": "Rejected clear PET preforms in a Gaylord",
+    "sort_order": 40
+  },
+  {
+    "file": "STRETCH_BLOW-bottles.jpg",
+    "process": "STRETCH_BLOW",
+    "stream": "BOTTLES",
+    "subject": "scrap",
+    "caption": "Rejected unused PET bottles in a Gaylord",
+    "sort_order": 50
+  },
+  {
+    "file": "STRETCH_BLOW-purge.jpg",
+    "process": "STRETCH_BLOW",
+    "stream": "PURGE",
+    "subject": "scrap",
+    "caption": "Solidified clear and amber preform molding purge",
+    "sort_order": 60
+  },
+  {
+    "file": "PROFILE-line.jpg",
+    "process": "PROFILE",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Complete pipe and profile extrusion line with cooling tank",
+    "sort_order": 10
+  },
+  {
+    "file": "PROFILE-die.jpg",
+    "process": "PROFILE",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Pipe extrusion die and cooling section",
+    "sort_order": 20
+  },
+  {
+    "file": "PROFILE-products.jpg",
+    "process": "PROFILE",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished white pipes and extruded window profiles",
+    "sort_order": 30
+  },
+  {
+    "file": "PROFILE-cutoffs.jpg",
+    "process": "PROFILE",
+    "stream": "CUTOFFS",
+    "subject": "scrap",
+    "caption": "Pipe and profile cutoffs collected in a bin",
+    "sort_order": 40
+  },
+  {
+    "file": "PROFILE-regrind.jpg",
+    "process": "PROFILE",
+    "stream": "REGRIND",
+    "subject": "scrap",
+    "caption": "Ground profile extrusion scrap in a Gaylord",
+    "sort_order": 50
+  },
+  {
+    "file": "PROFILE-purge.jpg",
+    "process": "PROFILE",
+    "stream": "PURGE",
+    "subject": "scrap",
+    "caption": "Solidified extrusion purge lumps",
+    "sort_order": 60
+  },
+  {
+    "file": "COMPOUND-line.jpg",
+    "process": "COMPOUND",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Twin-screw polymer compounding extrusion line",
+    "sort_order": 10
+  },
+  {
+    "file": "COMPOUND-strands.jpg",
+    "process": "COMPOUND",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Polymer strands exiting die into cooling trough",
+    "sort_order": 20
+  },
+  {
+    "file": "COMPOUND-products.jpg",
+    "process": "COMPOUND",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Uniform finished resin pellets",
+    "sort_order": 30
+  },
+  {
+    "file": "COMPOUND-offspec.jpg",
+    "process": "COMPOUND",
+    "stream": "OFFSPEC",
+    "subject": "scrap",
+    "caption": "Illustrative off-spec pellets with visible color variation; testing required",
+    "sort_order": 40
+  },
+  {
+    "file": "COMPOUND-transition.jpg",
+    "process": "COMPOUND",
+    "stream": "TRANSITION",
+    "subject": "scrap",
+    "caption": "Mixed-color transition pellets from recipe changeover",
+    "sort_order": 50
+  },
+  {
+    "file": "COMPOUND-purge.jpg",
+    "process": "COMPOUND",
+    "stream": "PURGE",
+    "subject": "scrap",
+    "caption": "Solidified compounding purge lumps",
+    "sort_order": 60
+  },
+  {
+    "file": "COMPOUND-fines.jpg",
+    "process": "COMPOUND",
+    "stream": "FINES",
+    "subject": "scrap",
+    "caption": "Pellet fines and small fragments collected in a Gaylord",
+    "sort_order": 70
+  },
+  {
+    "file": "ROTOMOLD-machine.jpg",
+    "process": "ROTOMOLD",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Rotational molding oven and rotating mold arms",
+    "sort_order": 10
+  },
+  {
+    "file": "ROTOMOLD-mold.jpg",
+    "process": "ROTOMOLD",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Open hollow metal mold mounted on rotating arm",
+    "sort_order": 20
+  },
+  {
+    "file": "ROTOMOLD-products.jpg",
+    "process": "ROTOMOLD",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished rotationally molded tanks and bin",
+    "sort_order": 30
+  },
+  {
+    "file": "ROTOMOLD-parts.jpg",
+    "process": "ROTOMOLD",
+    "stream": "PARTS",
+    "subject": "scrap",
+    "caption": "Rejected warped hollow tanks",
+    "sort_order": 40
+  },
+  {
+    "file": "ROTOMOLD-powder.jpg",
+    "process": "ROTOMOLD",
+    "stream": "POWDER",
+    "subject": "scrap",
+    "caption": "Surplus molding powder in a lined Gaylord",
+    "sort_order": 50
+  },
+  {
+    "file": "ROTOMOLD-trim.jpg",
+    "process": "ROTOMOLD",
+    "stream": "TRIM",
+    "subject": "scrap",
+    "caption": "Rotomolding cutouts and trimmed edges",
+    "sort_order": 60
+  },
+  {
+    "file": "FOAM-machine.jpg",
+    "process": "FOAM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Complete foam extrusion line",
+    "sort_order": 10
+  },
+  {
+    "file": "FOAM-die.jpg",
+    "process": "FOAM",
+    "stream": null,
+    "subject": "equipment",
+    "caption": "Foam sheet emerging from extrusion die over rollers",
+    "sort_order": 20
+  },
+  {
+    "file": "FOAM-products.jpg",
+    "process": "FOAM",
+    "stream": null,
+    "subject": "finished_product",
+    "caption": "Finished foam rolls and boards",
+    "sort_order": 30
+  },
+  {
+    "file": "FOAM-trim.jpg",
+    "process": "FOAM",
+    "stream": "TRIM",
+    "subject": "scrap",
+    "caption": "Low-density foam edge trim in a Gaylord",
+    "sort_order": 40
+  },
+  {
+    "file": "FOAM-rejects.jpg",
+    "process": "FOAM",
+    "stream": "REJECTS",
+    "subject": "scrap",
+    "caption": "Rejected warped foam sheets and damaged rolls",
+    "sort_order": 50
+  },
+  {
+    "file": "FOAM-purge.jpg",
+    "process": "FOAM",
+    "stream": "PURGE",
+    "subject": "scrap",
+    "caption": "Solid and partially foamed extrusion purge",
+    "sort_order": 60
+  }
+]

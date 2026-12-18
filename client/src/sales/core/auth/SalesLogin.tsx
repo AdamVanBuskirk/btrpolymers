@@ -1,3 +1,4 @@
+import SalesLoader from '../components/SalesLoader';
 import React, { useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useSalesAuth } from './SalesAuthProvider';
@@ -61,7 +62,7 @@ export default function SalesLogin() {
           <h2>Welcome back.</h2>
           <p className="sales-muted">Sign in to your BTR Sales Platform account.</p>
           {(error || authError) && <div className="sales-error" role="alert">{error || authError}</div>}
-          {loading ? <p>Verifying your account...</p> : session ? (
+          {loading ? <SalesLoader mode="panel" /> : session ? (
             <button className="sales-button" onClick={switchAccount}>Sign out and switch account</button>
           ) : (
             <form onSubmit={submit}>

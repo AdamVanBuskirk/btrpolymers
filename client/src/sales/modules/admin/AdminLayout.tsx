@@ -7,6 +7,8 @@ const navigation = [
  {label:'Materials',path:'/sales/admin/materials',icon:Layers},
  {label:'Suppliers',path:'/sales/admin/suppliers',icon:Factory},
  {label:"Pricing",path:"/sales/admin/pricing",icon:DollarSign},
+ {label:"Manufacturing",path:"/sales/admin/manufacturing",icon:Factory},
+ {label:"Selling Pathways",path:"/sales/admin/selling-streams",icon:Layers},
  {label:'Training',path:'/sales/admin/training',icon:GraduationCap},
  {label:'Content',path:'/sales/admin/content',icon:FileText},
  {label:'Settings',path:'/sales/admin/settings',icon:Settings},

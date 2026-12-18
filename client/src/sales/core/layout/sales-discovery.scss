@@ -1,0 +1,67 @@
+.btr-sales .sales-search-trigger{display:flex;align-items:center;gap:10px;background:#f5f7f9;border:1px solid #dce3e8;border-radius:8px;padding:10px 12px;color:#243746;cursor:pointer;font:inherit;white-space:nowrap}.btr-sales .sales-search-trigger:hover{border-color:#79cf43}.sales-search-trigger kbd{font-size:11px;color:#61717e;background:white;border:1px solid #dce3e8;border-radius:4px;padding:3px 5px}.btr-sales .sales-breadcrumbs{margin:0 0 18px;font-size:13px;color:#526575}.sales-breadcrumbs ol,.sales-breadcrumbs li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}.sales-breadcrumbs li{min-width:0}.sales-breadcrumbs a{display:inline-flex;align-items:center;gap:6px;color:#397b27;text-decoration:none}.sales-breadcrumbs a:hover{text-decoration:underline}.sales-breadcrumbs [aria-current]{font-weight:600;color:#142938;overflow-wrap:anywhere}.btr-search-overlay{position:fixed;inset:0;z-index:10000;background:rgba(9,28,41,.65);display:flex;justify-content:center;align-items:flex-start;padding: min(12vh,100px) 16px 16px;box-sizing:border-box;font-family:inherit}.btr-search-dialog{width:min(680px,100%);max-height:80vh;background:white;color:#142938;border-radius:14px;box-shadow:0 20px 70px #0004;display:flex;flex-direction:column;overflow:hidden}.btr-search-input{display:flex;align-items:center;gap:12px;padding:18px;border-bottom:1px solid #e2e8ed}.btr-search-input input{flex:1;min-width:0;border:0;background:white;color:#142938;font:inherit;font-size:17px;outline:none}.btr-search-input button{border:0;background:transparent;color:#526575;cursor:pointer}.btr-search-results{overflow:auto;min-height:100px;padding:10px 14px}.btr-search-results p{padding:12px;color:#526575;font-size:14px}.btr-search-results h3{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#526575;margin:16px 10px 6px}.btr-search-results button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid transparent;background:white;color:#142938;border-radius:7px;padding:11px;font:inherit;cursor:pointer}.btr-search-results button[data-active=true],.btr-search-results button:focus-visible{background:#edf6e8;border-color:#b8dba7}.btr-search-results strong,.btr-search-results small{display:block}.btr-search-results small{color:#526575;font-size:12px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.btr-search-dialog footer{padding:12px 18px;border-top:1px solid #e2e8ed;color:#526575;font-size:12px}.btr-search-loading{display:flex;justify-content:center;padding:24px}.btr-search-loading img{width:56px;height:56px}.btr-search-loading .btr-loader-still{display:none}@media(prefers-reduced-motion:reduce){.btr-search-loading .btr-loader-motion{display:none}.btr-search-loading .btr-loader-still{display:block}}@media(max-width:800px){.sales-search-trigger span,.sales-search-trigger kbd{display:none}.btr-sales .sales-search-trigger{padding:9px}.btr-search-overlay{padding-top:5vh}}
+
+/* Search palette: portal-scoped styles, independent of sales layout resets. */
+.btr-search-overlay {
+  background: rgba(9, 28, 41, .56);
+  backdrop-filter: blur(3px);
+}
+.btr-search-overlay .btr-search-dialog {
+  width: min(720px, 100%);
+  max-height: min(82vh, 850px);
+  border: 1px solid #dce5e9;
+  border-radius: 20px;
+  box-shadow: 0 28px 90px rgba(9,28,41,.28);
+}
+.btr-search-dialog .btr-search-input {
+  padding: 20px;
+  gap: 12px;
+  background: #f8fafb;
+  border-bottom: 1px solid #e5eaee;
+}
+.btr-search-dialog .btr-search-input > svg { flex: 0 0 auto; color: #397b27; }
+.btr-search-dialog .btr-search-input > input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #d3dde3;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+  line-height: normal;
+  box-shadow: 0 1px 3px rgba(9,28,41,.04);
+  outline: none;
+}
+.btr-search-dialog .btr-search-input > input:focus {
+  border-color: #79b953;
+  box-shadow: 0 0 0 3px rgba(121,207,67,.18);
+}
+.btr-search-dialog .btr-search-input > input::placeholder { color: #71808b; }
+.btr-search-dialog .btr-search-input > button {
+  display: grid; place-items: center; flex: 0 0 38px;
+  width: 38px; height: 38px; padding: 0;
+  border: 1px solid #dce5e9; border-radius: 10px; background: white;
+}
+.btr-search-dialog .btr-search-input > button:hover { background: #edf2f5; color: #142938; }
+.btr-search-dialog .btr-search-results { padding: 16px 20px 20px; overscroll-behavior: contain; }
+.btr-search-dialog .btr-search-results > section + section { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5eaee; }
+.btr-search-dialog .btr-search-results h3 { margin: 0 0 10px 12px; font-size: 11px; font-weight: 700; letter-spacing: .09em; color: #647684; }
+.btr-search-dialog .btr-search-results section > button {
+  box-sizing: border-box; min-height: 60px; margin: 0 0 5px;
+  padding: 12px 15px; border-radius: 10px; line-height: 1.4;
+}
+.btr-search-dialog .btr-search-results section > button:last-child { margin-bottom: 0; }
+.btr-search-dialog .btr-search-results section > button > span { min-width: 0; overflow-wrap: anywhere; }
+.btr-search-dialog .btr-search-results strong { font-size: 15px; font-weight: 600; }
+.btr-search-dialog .btr-search-results small { font-size: 13px; margin-top: 5px; line-height: 1.45; }
+.btr-search-dialog .btr-search-results section > button > svg { flex: 0 0 auto; color: #789084; }
+.btr-search-dialog .btr-search-results section > button[data-active=true],
+.btr-search-dialog .btr-search-results section > button:focus-visible { background: #eff7e9; border-color: #b8dba7; }
+.btr-search-dialog .btr-search-results section > button[data-active=true] > svg { color: #397b27; }
+.btr-search-dialog footer { background: #f8fafb; padding: 15px 20px; line-height: 1.5; }
+@media(max-width: 600px) {
+  .btr-search-overlay .btr-search-dialog { border-radius: 14px; max-height: 88vh; }
+  .btr-search-dialog .btr-search-input { padding: 14px; gap: 8px; }
+  .btr-search-dialog .btr-search-results { padding: 14px; }
+  .btr-search-dialog footer { padding: 12px 14px; }
+}

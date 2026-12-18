@@ -1,0 +1,13 @@
+.btr-sales {
+ .mfg-toolbar {display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:18px; input {min-width:180px; flex:1; padding:10px; border:1px solid var(--sales-border); border-radius:6px;}}
+ .mfg-detail {background:#fff; border:1px solid var(--sales-border); border-radius:8px; padding:20px; margin-top:20px; overflow-x:auto;}
+ .mfg-section {margin-top:24px; overflow-x:auto; .sales-admin-heading {margin-bottom:10px;} h3 {margin:0;}}
+ .mfg-copy,.mfg-fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;}
+ .mfg-copy h4 {margin:0 0 6px;} .mfg-copy p {margin:0; white-space:pre-wrap; overflow-wrap:anywhere;}
+ .mfg-wide {grid-column:1/-1;} .mfg-error {color:#b42318;}
+ @media(max-width:700px){.mfg-copy,.mfg-fields{grid-template-columns:1fr;} .mfg-detail{padding:12px;}}
+}
+
+.btr-sales .mfg-media-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+.btr-sales .mfg-media-grid article {border:1px solid var(--sales-border);padding:10px;border-radius:6px;}
+.btr-sales .mfg-media-grid img {width:100%;height:150px;object-fit:contain;}

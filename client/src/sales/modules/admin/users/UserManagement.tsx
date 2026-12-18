@@ -1,3 +1,4 @@
+import SalesLoader from '../../../core/components/SalesLoader';
 import React, {
   useEffect,
   useState,
@@ -336,9 +337,7 @@ export default function UserManagement() {
         </div>
 
         {loading ? (
-          <div className="sales-admin-empty">
-            Loading users...
-          </div>
+          <SalesLoader />
         ) : filteredUsers.length === 0 ? (
           <div className="sales-admin-empty">
             {error
