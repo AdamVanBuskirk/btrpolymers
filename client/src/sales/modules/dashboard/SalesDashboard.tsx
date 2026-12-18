@@ -1,3 +1,4 @@
+import SalesInteractiveCard from '../../core/components/SalesInteractiveCard';
 import React, { useState } from 'react';
 
 import {
@@ -199,7 +200,7 @@ export default function SalesDashboard() {
               const Icon = tool.icon;
 
               return (
-                <Link
+                <SalesInteractiveCard
                   key={tool.to}
                   to={tool.to}
                   className="sales-quick-tool"
@@ -209,7 +210,7 @@ export default function SalesDashboard() {
 
                   <span>{tool.title}</span>
 
-                </Link>
+                </SalesInteractiveCard>
               );
             })}
 

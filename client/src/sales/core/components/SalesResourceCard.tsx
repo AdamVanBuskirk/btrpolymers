@@ -1,6 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import SalesInteractiveCard from './SalesInteractiveCard';
 
 interface Props {
   title: string;
@@ -16,7 +15,7 @@ export default function SalesResourceCard({
   to,
 }: Props) {
   return (
-    <Link
+    <SalesInteractiveCard
       to={to}
       className="sales-resource-card"
     >
@@ -29,11 +28,7 @@ export default function SalesResourceCard({
 
       <p>{description}</p>
 
-      <div className="sales-resource-link">
-        Explore
-        <ArrowRight size={15} />
-      </div>
 
-    </Link>
+    </SalesInteractiveCard>
   );
 }

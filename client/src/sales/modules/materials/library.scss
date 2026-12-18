@@ -1,5 +1,5 @@
 .btr-sales .material-library{
-  max-width:1400px;
+  max-width:none;
   margin:0 auto;
   color:#101828;
   min-width:0;
@@ -405,10 +405,10 @@
 
 // Shared knowledge-library design system. Scoped to employee libraries only.
 .btr-sales .material-library {
-  max-width: 1440px;
+  max-width: none;
   width: 100%;
   box-sizing: border-box;
-  padding: 0 clamp(12px, 2vw, 28px) 32px;
+  padding: 0 0 32px;
   font-size: 14px;
   line-height: 1.55;
   h1,h2,h3,h4 { color:#091c29; letter-spacing:-.015em; line-height:1.35; }
@@ -470,5 +470,22 @@
   .pl-details {gap:12px;}
   .pl-example {padding:8px; border-radius:8px; background:#f3f6f8;}
   @media(max-width:850px) { .mf-scrap-overview {grid-template-columns:1fr;} }
-  @media(max-width:600px) {padding-inline:8px; .ml-panel,.ml-tile {padding:14px;} .ml-hero {padding:16px;} .ml-hero h1 {font-size:22px;} }
+  @media(max-width:600px) {padding-inline:0; .ml-panel,.ml-tile {padding:14px;} .ml-hero {padding:16px;} .ml-hero h1 {font-size:22px;} }
+}
+
+// Compact taxonomy coverage cards. Counts share a linear scale within each card.
+.btr-sales .material-library .ml-taxonomy-tile {
+  gap: 10px;
+  .ml-taxonomy-heading {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .ml-taxonomy-heading .ml-code {background:linear-gradient(135deg,#26343d,#091c29 65%,#080c10); color:white; border-radius:999px; padding:2px 16px; min-width:48px; text-align:center; font-size:16px; line-height:1.4; box-sizing:border-box;}
+  &:focus-visible {outline:2px solid #347c20;outline-offset:3px;}
+  .ml-coverage-bars {display:grid; gap:11px; margin-top:auto; padding-top:6px;}
+  .ml-coverage-row {display:grid; gap:4px; color:#475569; --coverage-fill:#94a3b8; --coverage-track:#eef2f5;}
+  .ml-coverage-label {display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; line-height:1.35;}
+  .ml-coverage-label strong {font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; color:inherit;}
+  .ml-coverage-track {height:8px; border-radius:999px; overflow:hidden; background:var(--coverage-track);}
+  .ml-coverage-track > span {display:block; height:100%; border-radius:inherit; background:var(--coverage-fill);}
+  .ml-coverage-ready {color:#347c20; --coverage-fill:#79c94c; --coverage-track:#edf8e7;}
+  .ml-coverage-low {color:#946200; --coverage-fill:#e9b94f; --coverage-track:#fff4d6;}
+  .ml-coverage-empty {color:#b42318; --coverage-fill:#dc2626; --coverage-track:#fde8e8;}
 }

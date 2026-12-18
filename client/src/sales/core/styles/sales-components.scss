@@ -250,3 +250,64 @@
     &:disabled { opacity: .4; cursor: not-allowed; }
   }
 }
+
+
+// Shared compact page headings — BTR branded accent.
+// Scope to page titles, leaving navigation, cards and login branding unchanged.
+.btr-sales {
+  .sales-page-heading,
+  .material-library header.ml-hero {
+    background: transparent;
+    color: var(--sales-navy);
+    border: 0;
+    border-left: 4px solid var(--sales-green);
+    border-radius: 3px 0 0 3px;
+    box-shadow: none;
+    padding: 2px 0 2px 14px;
+    margin: 0 0 18px;
+    min-height: 0;
+    height: auto;
+    h1 {
+      margin: 0;
+      color: var(--sales-navy);
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -.5px;
+    }
+    p {
+      margin: 4px 0 0;
+      color: var(--sales-muted);
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 100ch;
+    }
+    .ssl-status { margin-top: 8px; }
+  }
+  @media (max-width: 600px) {
+    .sales-page-heading,
+    .material-library header.ml-hero {
+      padding: 2px 0 2px 10px;
+      margin-bottom: 14px;
+      h1 { font-size: 22px; }
+    }
+  }
+}
+
+// Center library result summaries without changing card or filter alignment.
+.btr-sales .material-library {
+  &.manufacturing-library > p.mf-muted[aria-live="polite"],
+  &.selling-stream-library > p[aria-live="polite"] {
+    text-align: center;
+    color: var(--sales-muted);
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  &.pricing-library > h2,
+  > h2:has(+ .ml-filters.ml-attribute-filters) {
+    text-align: center;
+  }
+  &.pricing-library > h2 + p.pl-note {
+    text-align: center;
+  }
+}
