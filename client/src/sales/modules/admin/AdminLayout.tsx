@@ -1,9 +1,18 @@
 import React from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { Users, Layers, FileText, GraduationCap, Settings, Factory, DollarSign } from 'lucide-react';
+import { Users, Layers, FileText, GraduationCap, Settings, Factory, DollarSign, Shield } from 'lucide-react';
 import './admin.scss';
 const navigation = [
  {label:'Users',path:'/sales/admin/users',icon:Users},
+ {label:'Commercial Roles',path:'/sales/admin/commercial-roles',icon:Shield},
+ {label:'Industries',path:'/sales/admin/industries',icon:Factory},
+ {label:'Lead Settings',path:'/sales/admin/lead-settings',icon:Settings},
+ {label:'Prospecting Settings',path:'/sales/admin/prospecting-settings',icon:Settings},
+ {label:'Handoff Settings',path:'/sales/admin/handoff-settings',icon:Settings},
+ {label:'Target Settings',path:'/sales/admin/target-settings',icon:Settings},
+ {label:'Opportunity Settings',path:'/sales/admin/opportunity-settings',icon:Settings},
+ {label:'KPI Goals',path:'/sales/admin/kpi-goals',icon:Settings},
+ {label:'Legacy Migration',path:'/sales/admin/legacy-migration',icon:FileText},
  {label:'Materials',path:'/sales/admin/materials',icon:Layers},
  {label:'Suppliers',path:'/sales/admin/suppliers',icon:Factory},
  {label:"Pricing",path:"/sales/admin/pricing",icon:DollarSign},

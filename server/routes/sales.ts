@@ -3,6 +3,7 @@ import salesManufacturingRouter, { adminManufacturingRouter } from './salesManuf
 import salesPricingRouter, { adminPricingRouter } from './salesPricing';
 import salesMaterialsRouter from './salesMaterials';
 import salesMaterialLibraryRouter from './salesMaterialLibrary';
+import salesCommercialRouter from './salesCommercial';
 
 import {
   SalesRequest,
@@ -269,6 +270,9 @@ router.post(
 router.use('/materials', salesMaterialLibraryRouter);
 router.use('/pricing', salesPricingRouter);
 router.use('/manufacturing', salesManufacturingRouter);
+
+// Commercial Intelligence (auth and role checks are enforced by its router).
+router.use('/commercial', salesCommercialRouter);
 
 // Everything below requires an active administrator.
 

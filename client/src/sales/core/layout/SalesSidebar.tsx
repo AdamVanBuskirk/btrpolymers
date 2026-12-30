@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { HelpCircle, X } from 'lucide-react';
 
 import { useSalesAuth } from '../auth/SalesAuthProvider';
+import { useCommercialAccess } from '../auth/CommercialAccessProvider';
 
 import {
   salesNavigation,
@@ -19,6 +20,7 @@ export default function SalesSidebar({
   onClose,
 }: Props) {
   const { isAdmin } = useSalesAuth();
+  const { access } = useCommercialAccess();
 
   return (
     <aside
@@ -56,7 +58,12 @@ export default function SalesSidebar({
           const items = salesNavigation.filter(
             item =>
               item.group === group.id &&
-              (!item.adminOnly || isAdmin)
+              (!item.adminOnly || isAdmin) &&
+              (!item.commercialOnly || isAdmin || !!access?.can_manage_accounts) &&
+              (!item.leadOnly || isAdmin || !!access?.can_manage_leads) &&
+              (!item.prospectOnly || !!access?.can_work_prospects || !!access?.can_view_prospect_team) &&
+              (!item.targetOnly || !!access?.can_view_targets) &&
+              (!item.analyticsOnly || !!access?.can_view_targets || !!access?.can_work_prospects || !!access?.can_view_prospect_team)
           );
 
           if (items.length === 0) return null;

@@ -1,0 +1,73 @@
+/* Phase 6B — consistent compact reporting controls and BTR goal states. */
+.pf-toolbar .bi-toolbar-main{gap:14px}
+.pf-week-picker{display:flex;gap:7px;align-items:flex-end;margin-right:auto;min-width:0}
+.pf-week-picker label,.pf-chart-controls label,.pf-admin-toolbar label{display:grid;gap:5px;color:var(--bi-muted);font-size:.76rem;font-weight:650;min-width:0}
+.pf-week-picker label>span{font-size:.74rem;line-height:1}
+.pf-week-picker select,.pf-chart-controls select,.pf-admin-toolbar select,.pf-goal-editor select,.pf-goal-editor input{font:inherit;min-height:38px;min-width:0;max-width:100%;border:1px solid var(--bi-border);border-radius:8px;background:white;color:#293d32;padding:8px 11px}
+.pf-week-picker .pf-icon-button{padding:8px 10px;min-height:38px;min-width:37px;display:grid;place-items:center}
+.pf-score-table th:not(:first-child),.pf-score-table td:not(:first-child){text-align:left;min-width:140px}
+.pf-score-table th:first-child{min-width:135px}
+.pf-person{font-size:.87rem!important;line-height:1.3;font-weight:700;text-align:left;display:block;white-space:normal;color:#315f45}
+.pf-person[aria-pressed=true]{text-decoration:underline;text-decoration-color:#8db99b;text-underline-offset:4px}
+.pf-cell{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:170px;min-width:116px;padding:8px 9px;border-radius:8px;background:#f4f6f5;border:1px solid transparent;--pf-tone:#738178}
+.pf-cell-numbers{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.pf-cell-numbers strong{font-size:1.08rem!important;color:#293e31;font-variant-numeric:tabular-nums}
+.pf-cell-numbers>span{font-size:.76rem;color:#65766b;font-variant-numeric:tabular-nums}
+.pf-cell small{color:var(--pf-tone)!important;font-size:.68rem!important;font-weight:650;line-height:1.2!important}
+.pf-meter{height:5px;border-radius:6px;width:100%;overflow:hidden;background:#dce5df}
+.pf-meter>span{display:block;height:100%;border-radius:6px;background:var(--pf-tone)}
+.pf-state-met{background:#edf7f0;border-color:#d2e8d7;--pf-tone:#267747}
+.pf-state-progress{background:#fff7e8;border-color:#f0e2c4;--pf-tone:#946715}
+.pf-state-missed{background:#fdf0ee;border-color:#eed4d0;--pf-tone:#a3473d}
+.pf-state-unmeasured,.pf-state-none{background:#f4f6f5;--pf-tone:#65776d}
+.pf-chart-controls{display:flex;gap:13px;align-items:flex-end;flex-wrap:wrap}
+.pf-chart-controls label{width:min(260px,100%)}
+.pf-goal-trend{padding:4px 0;display:grid;gap:10px}
+.pf-trend-scroll{overflow-x:auto;padding-top:10px}
+.pf-trend-grid{display:grid;grid-template-columns:repeat(8,minmax(68px,1fr));gap:10px;min-width:600px}
+.pf-trend-col{text-align:center;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pf-trend-pair{height:125px;display:flex;align-items:flex-end;justify-content:center;gap:5px;border-bottom:1px solid #dce5e0;background:repeating-linear-gradient(to top,transparent 0,transparent 30px,#edf0ee 30px,#edf0ee 31px)}
+.pf-trend-slot{height:100%;width:26%;max-width:28px;display:flex;align-items:flex-end;justify-content:stretch}
+.pf-trend-slot>span{width:100%;border-radius:4px 4px 0 0}
+.pf-trend-actual{background:#21804c}.pf-trend-target{background:#a7b5ad}
+.pf-trend-col>strong{font-size:.76rem;color:#35483d}
+.pf-trend-col>span{font-size:.73rem;color:#607167;font-variant-numeric:tabular-nums}
+.pf-trend-col>small{color:#967119;font-size:.65rem}
+.pf-history-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pf-history-toolbar>div{display:flex;align-items:center;gap:10px}
+.pf-history-toolbar>div>svg{color:var(--bi-green)}
+.pf-history-toolbar strong,.pf-history-toolbar small{display:block}
+.pf-history-toolbar strong{font-size:.91rem;color:#284331}.pf-history-toolbar small{font-size:.76rem;color:var(--bi-muted);margin-top:3px}
+.pf-trend-summary{display:grid;gap:5px;min-width:125px;flex:1;padding:6px 0}
+.pf-trend-summary>span{font-size:.73rem;color:var(--bi-muted)}
+.pf-trend-summary>strong{font-size:1.15rem;color:#2b4935;font-variant-numeric:tabular-nums}
+.pf-plot{overflow:auto;min-width:0;display:grid;gap:7px}
+.pf-plot svg{width:100%;height:auto;min-width:500px}
+.pf-axis-label{fill:#63736a;font-size:11px;font-family:inherit}
+.pf-history-table th{min-width:82px}.pf-history-table th:first-child{min-width:154px}
+.pf-history-table td:first-child .commercial-badge{margin-top:4px}
+.pf-admin-page .commercial-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pf-admin-toolbar label:first-of-type{min-width:220px}.pf-admin-toolbar label:nth-of-type(2){min-width:205px}
+.pf-goal-editor{display:flex;flex-direction:column;gap:0}
+.pf-goal-form-head,.pf-goal-form-row{display:grid;grid-template-columns:minmax(180px,1fr) minmax(150px,230px);gap:18px;align-items:center;padding:15px 12px}
+.pf-goal-form-head.personal,.pf-goal-form-row.personal{grid-template-columns:minmax(180px,1fr) minmax(150px,220px) minmax(135px,220px)}
+.pf-goal-form-head{font-size:.75rem;font-weight:650;color:#65766b;background:#f0f5f1;border-radius:7px}
+.pf-goal-form-row{border-bottom:1px solid #e4eae6}
+.pf-goal-form-row>div:first-child strong,.pf-goal-form-row>div:first-child small{display:block}
+.pf-goal-form-row strong{font-size:.9rem;color:#294332}
+.pf-goal-form-row small{font-size:.77rem;color:var(--bi-muted);line-height:1.4;margin-top:4px}
+.pf-goal-form-row select,.pf-goal-form-row input{width:100%;box-sizing:border-box}
+.pf-goal-input>label{display:flex;align-items:center;gap:7px;color:var(--bi-muted)}
+.pf-goal-input>label input{font-variant-numeric:tabular-nums}
+.pf-inherited{display:flex;align-items:center;gap:7px;color:#607467;font-size:.84rem;flex-wrap:wrap}
+.pf-form-actions{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-top:15px;flex-wrap:wrap}
+.pf-form-actions>p{flex:1;min-width:180px}
+.pf-goal-history th:first-child{min-width:110px}.pf-goal-history th:nth-child(2),.pf-goal-history td:nth-child(2){text-align:left;min-width:115px}
+.pf-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){
+ .pf-week-picker{width:100%;margin-right:0}.pf-week-picker label{flex:1}.pf-week-picker select{width:100%}
+ .pf-trend-summary{min-width:115px}.pf-goal-form-head{display:none}
+ .pf-goal-form-row,.pf-goal-form-row.personal{grid-template-columns:1fr;gap:8px;padding:13px 0}
+ .pf-admin-toolbar label:first-of-type,.pf-admin-toolbar label:nth-of-type(2){min-width:0;width:100%}
+ .pf-history-toolbar>div{flex:1;min-width:180px}.pf-plot svg{min-width:480px}
+}

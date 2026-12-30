@@ -1,0 +1,15 @@
+.btr-sales {
+  .lead-import-intake,.lead-import-toolbar {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .lead-import-file {display:flex;align-items:center;gap:12px;min-width:0;svg{color:var(--sales-navy);flex-shrink:0;}div{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere;}small{color:var(--sales-muted);font-size:12px;}}
+  .lead-import-rules {display:flex;align-items:flex-start;gap:9px;background:#f4f7f9;padding:12px;border-radius:9px;color:#46586b;font-size:13px;svg{flex-shrink:0;}}
+  .lead-import-progress {display:flex;flex-direction:column;align-items:center;color:var(--sales-muted);font-size:13px;}
+  .lead-import-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;}
+  .lead-import-stat--ready,.lead-import-stat--imported {border-top-color:#78af53;}
+  .lead-import-stat--review {border-top-color:#dba847;}
+  .lead-import-toolbar {flex-direction:row;padding:12px; .commercial-actions{flex-wrap:wrap;}}
+  .lead-import-table {min-width:940px;td:last-child{min-width:210px;}td strong{color:var(--sales-navy);}}
+  .lead-import-badge {display:inline-flex;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;}
+  .lead-import-badge--ready,.lead-import-badge--imported {background:#e6f4de;color:#376720;}
+  .lead-import-badge--review {background:#fff0d0;color:#805600;}
+  @media(max-width:700px){.lead-import-toolbar{align-items:stretch;}.lead-import-intake>.commercial-actions{width:100%;}}
+}

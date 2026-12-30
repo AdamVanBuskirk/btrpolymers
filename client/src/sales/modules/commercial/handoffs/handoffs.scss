@@ -1,0 +1,43 @@
+.btr-sales {
+  .handoff-page {max-width: 1500px;margin:0 auto; width:100%;}
+  .handoff-tabs {display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;}
+  .handoff-tabs button {border:1px solid #dfe5e9;background:#fff;color:#566471;font-size:13px;font-weight:650;border-radius:9px;padding:10px 15px;cursor:pointer;transition:background .15s,border .15s;}
+  .handoff-tabs button:hover {border-color:#91ae80;background:#f7faf4;}
+  .handoff-tabs button[aria-pressed=true] {border-color:#7e9e67;background:#ecf4e7;color:#3c642c;}
+  .handoff-filters {padding:14px 16px;}
+  .handoff-filters form {display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .handoff-filters .commercial-search {flex:1;min-width:180px;max-width:540px;}
+  .handoff-table {min-width:840px;}
+  .handoff-table tbody tr:hover {background:#f8fbf6;}
+  .handoff-table td {vertical-align:middle;}
+  .handoff-detail-main {display:flex;flex-direction:column;gap:16px;min-width:0;}
+  .handoff-checks {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 16px;}
+  .handoff-checks>div {display:flex;gap:9px;align-items:center;border:1px solid #e0e5e6;border-radius:10px;min-height:52px;padding:10px 12px;color:#54616a;font-size:13px;font-weight:650;}
+  .handoff-checks .complete {color:#3c642c;background:#f1f7ed;border-color:#d3e1cc;}
+  .handoff-checks .incomplete {color:#896021;background:#fff8e9;border-color:#f0e0bb;}
+  .handoff-route-note,.handoff-exception,.handoff-success {display:flex;gap:10px;align-items:flex-start;padding:13px 14px;border-radius:10px;margin:12px 0;background:#f3f6f8;color:#445460;border:1px solid #dee5e9;}
+  .handoff-route-note svg,.handoff-exception svg,.handoff-success svg {flex:none;margin-top:2px;}
+  .handoff-route-note p,.handoff-exception p,.handoff-success p {margin:4px 0 0;line-height:1.5;}
+  .handoff-exception {background:#fffaee;border-color:#e9d9b1;color:#79591e;}
+  .handoff-success {background:#f1f7ed;border-color:#d3e1cc;color:#3c642c;}
+  .handoff-config-list {display:flex;flex-direction:column;gap:0;}
+  .handoff-config-list article {display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid #e9edf0;}
+  .handoff-config-list article:first-child {padding-top:0;}
+  .handoff-config-list article:last-child {border:0;padding-bottom:0;}
+  .handoff-config-list article p {margin:6px 0 0;}
+  .handoff-config-list .commercial-title-line {gap:10px;flex-wrap:wrap;}
+  .handoff-project-panel {border-top:1px solid #e9edf0;border-bottom:1px solid #e9edf0;padding:12px 0;margin:14px 0;}
+  .handoff-project-panel .commercial-section-heading {margin-bottom:6px;}
+  .handoff-project-panel h3 {font-size:14px;margin:0;}
+  .handoff-project-panel p {margin:5px 0;}
+  .handoff-routing-order {padding-left:20px;margin:10px 0 0;color:#49545d;}
+  .handoff-routing-order li {padding:4px 0;}
+  .prospect-project-chip {color:#3b6330!important;font-weight:650;}
+  .lead-state--handed_off {background:#e5f1e0;color:#3a662e;}
+  .lead-stat--handed_off strong {color:#3a662e;}
+  @media(max-width:640px){
+    .handoff-config-list article {align-items:flex-start;}
+    .handoff-config-list article .sales-button-secondary {flex-shrink:0;}
+    .handoff-tabs button {flex:1 1 auto;}
+  }
+}
