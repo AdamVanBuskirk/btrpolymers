@@ -44,29 +44,27 @@ import ManufacturingManagement from "./modules/admin/manufacturing/Manufacturing
 import SellingStreamLibrary from "./modules/selling-streams/SellingStreamLibrary";
 import SellingStreamManagement from "./modules/admin/selling-streams/SellingStreamManagement";
 import PricingManagement from "./modules/admin/pricing/PricingManagement";
+import AccountsPage from './modules/commercial/AccountsPage';
+import LeadsPage from './modules/commercial/leads/LeadsPage';
+import ProspectsPage from './modules/commercial/prospects/ProspectsPage';
+import TargetsPage from './modules/commercial/targets/TargetsPage';
+import OpportunitiesPage from './modules/commercial/opportunities/OpportunitiesPage';
+import AnalyticsPage from './modules/commercial/analytics/AnalyticsPage';
+import KpiGoals from './modules/admin/commercial/KpiGoals';
+import LegacyMigration from './modules/admin/commercial/legacy/LegacyMigration';
+import OpportunitySettings from './modules/admin/commercial/OpportunitySettings';
+import TargetSettings from './modules/admin/commercial/TargetSettings';
+import HandoffSettings from './modules/admin/commercial/HandoffSettings';
+import ProspectingSettings from './modules/admin/commercial/ProspectingSettings';
+import LeadSettings from './modules/admin/commercial/LeadSettings';
+import CommercialRoles from './modules/admin/commercial/CommercialRoles';
+import IndustryManagement from './modules/admin/commercial/IndustryManagement';
+import { CommercialAccessProvider } from './core/auth/CommercialAccessProvider';
 import './core/styles/sales.scss';
 import './core/styles/sales-layout.scss';
 import './core/styles/sales-components.scss';
 
 const futureModules = [
-  {
-    path: 'prospects',
-    title: 'Prospects',
-    description:
-      'Discover, research and qualify potential suppliers and customers.',
-  },
-  {
-    path: 'targets',
-    title: 'Targets',
-    description:
-      'Manage strategic accounts, prospecting priorities and outreach activities.',
-  },
-  {
-    path: 'opportunities',
-    title: 'Opportunities',
-    description:
-      'Manage your sales pipeline, material opportunities, projected volumes and profitability.',
-  },
   {
     path: 'training',
     title: 'Training Catalog',
@@ -120,13 +118,19 @@ export default function SalesApp() {
 
           <Route element={<SalesProtectedRoute />}>
 
-            <Route element={<SalesLayout />}>
+            <Route element={<CommercialAccessProvider><SalesLayout /></CommercialAccessProvider>}>
 
               <Route
                 index
                 element={<SalesDashboard />}
               />
 
+              <Route path="accounts/*" element={<AccountsPage />} />
+              <Route path="leads/*" element={<LeadsPage />} />
+              <Route path="prospects/*" element={<ProspectsPage />} />
+              <Route path="targets/*" element={<TargetsPage />} />
+              <Route path="opportunities/*" element={<OpportunitiesPage />} />
+              <Route path="analytics" element={<AnalyticsPage />} />
               <Route path="materials/*" element={<MaterialLibrary />} />
               <Route path="pricing" element={<PricingLibrary />} />
               <Route path="selling-streams/*" element={<SellingStreamLibrary />} />
@@ -164,6 +168,15 @@ export default function SalesApp() {
     element={<MaterialManagement />}
     />
 
+    <Route path="commercial-roles" element={<CommercialRoles />} />
+    <Route path="industries" element={<IndustryManagement />} />
+    <Route path="lead-settings" element={<LeadSettings />} />
+    <Route path="prospecting-settings" element={<ProspectingSettings />} />
+    <Route path="handoff-settings" element={<HandoffSettings />} />
+    <Route path="target-settings" element={<TargetSettings />} />
+    <Route path="opportunity-settings" element={<OpportunitySettings />} />
+    <Route path="kpi-goals" element={<KpiGoals />} />
+    <Route path="legacy-migration" element={<LegacyMigration />} />
     <Route path="suppliers" element={<SupplierManagement />} />
     <Route path="pricing" element={<PricingManagement />} />
     <Route path="manufacturing" element={<ManufacturingManagement />} />

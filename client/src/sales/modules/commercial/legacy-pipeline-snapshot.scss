@@ -1,0 +1,9 @@
+.btr-sales .legacy-pipeline-snapshot{
+ min-width:0;overflow-wrap:anywhere;
+ h2{display:flex;align-items:center;gap:7px;}
+ .legacy-pipeline-badge{font-size:.72rem;background:#e9eff5;color:#52677e;border-radius:999px;padding:5px 9px;white-space:nowrap;}
+ p{margin:7px 0 10px;}
+ .legacy-pipeline-values{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:8px 14px;font-size:.83rem;margin:14px 0;}
+ dt{color:#697581;} dd{margin:0;white-space:pre-wrap;color:#29363f;}
+ summary{cursor:pointer;font-weight:650;color:#2d5367;font-size:.86rem;margin:10px 0;}
+}

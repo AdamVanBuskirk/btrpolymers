@@ -50,6 +50,7 @@ const salesManufacturing_1 = __importStar(require("./salesManufacturing"));
 const salesPricing_1 = __importStar(require("./salesPricing"));
 const salesMaterials_1 = __importDefault(require("./salesMaterials"));
 const salesMaterialLibrary_1 = __importDefault(require("./salesMaterialLibrary"));
+const salesCommercial_1 = __importDefault(require("./salesCommercial"));
 const salesAuth_1 = require("../middleware/salesAuth");
 const router = (0, express_1.Router)();
 const profileFields = 'id,email,first_name,last_name,role,is_active';
@@ -222,6 +223,8 @@ router.post('/me/avatar', salesAuth_1.requireIdentity, salesAuth_1.requireSalesU
 router.use('/materials', salesMaterialLibrary_1.default);
 router.use('/pricing', salesPricing_1.default);
 router.use('/manufacturing', salesManufacturing_1.default);
+// Commercial Intelligence (auth and role checks are enforced by its router).
+router.use('/commercial', salesCommercial_1.default);
 // Everything below requires an active administrator.
 router.use('/admin', salesAuth_1.requireIdentity, salesAuth_1.requireSalesUser, salesAuth_1.requireSalesAdmin);
 // Material Administration (inherits administrator middleware above).

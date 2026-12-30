@@ -2,10 +2,13 @@ import { supabase } from '../../../Core/supabase';
 
 export class SalesApiError extends Error {
   status: number;
+  details?: Record<string, unknown>;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, details?: Record<string, unknown>) {
     super(message);
     this.status = status;
+    this.details = details;
+    Object.setPrototypeOf(this, SalesApiError.prototype);
   }
 }
 
@@ -61,7 +64,8 @@ export async function salesRequest<T>(
     throw new SalesApiError(
       body.message ||
         `Request failed (${response.status})`,
-      response.status
+      response.status,
+      typeof body === 'object' && body !== null ? body : undefined
     );
   }
 
